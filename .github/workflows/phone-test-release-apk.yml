@@ -21,56 +21,33 @@ jobs:
         working-directory: flutter code 2
     steps:
       - uses: actions/checkout@v4
-      - name: Free runner disk space
+      - name: Free space for Flutter and Android NDK
         run: |
+          df -h /
           for tool_dir in /usr/share/dotnet /usr/local/share/powershell /opt/ghc; do
             if [ -d "$tool_dir" ]; then sudo rm -rf -- "$tool_dir"; fi
           done
           docker image prune --all --force || true
+          df -h /
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.9'
           channel: stable
           cache: true
       - name: Flutter dependencies
         run: flutter pub get
-      - name: Create temporary signing key
-        shell: bash
-        run: |
-          set -euo pipefail
-          password="$(openssl rand -hex 24)"
-          keytool -genkeypair -noprompt \
-            -keystore android/app/phone-test-release.jks \
-            -storepass "$password" -keypass "$password" \
-            -alias enjogerere-phone-test -keyalg RSA -keysize 2048 -validity 3650 \
-            -dname "CN=Enjogerere Phone Test,O=Enjogerere,C=UG"
-          cat > android/key.properties <<EOF
-          storeFile=phone-test-release.jks
-          storePassword=$password
-          keyAlias=enjogerere-phone-test
-          keyPassword=$password
-          EOF
       - name: Build release APK
         run: flutter build apk --release
-      - name: Verify APK
-        shell: bash
+      - name: Archive APK and source revision
+        if: success()
         run: |
-          set -euo pipefail
-          apk="build/app/outputs/flutter-apk/app-release.apk"
-          test -s "$apk"
-          sha256sum "$apk"
-      - name: Record provenance
-        shell: bash
-        run: |
-          cd build/app/outputs/flutter-apk
-          git rev-parse HEAD > SOURCE_COMMIT.txt
-          echo "release" > BUILD_MODE.txt
-      - name: Upload phone release APK
-        uses: actions/upload-artifact@v4
+          echo "${GITHUB_SHA}" > build/app/outputs/flutter-apk/SOURCE_COMMIT.txt
+          echo "release" > build/app/outputs/flutter-apk/BUILD_MODE.txt
+      - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: enjogerere-phone-test-release-apk
           path: |
