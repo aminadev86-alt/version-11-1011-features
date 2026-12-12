@@ -17,7 +17,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.enjogerere.app.test"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = "28.2.13676358"
 
     compileOptions {
@@ -35,7 +35,7 @@ android {
     defaultConfig {
         applicationId = "com.enjogerere.app.test"
         minSdk = 25
-        targetSdk = 36
+        targetSdk = 37
         versionCode = providers.gradleProperty("playStoreVersionCode").orNull?.toInt() ?: 11
         versionName = "1.0.3"
         multiDexEnabled = true
