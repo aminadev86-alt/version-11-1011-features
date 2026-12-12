@@ -41,7 +41,12 @@ jobs:
         run: flutter pub get
       - name: Patch google_mobile_ads for Gradle 9
         run: |
-          find "$HOME/.pub-cache" -path '*google_mobile_ads*' -name 'build.gradle' -print -exec sed -i 's/\.all {/.configureEach {/g' {} \;
+          f=$(find "$HOME/.pub-cache" -path '*google_mobile_ads*' -name 'build.gradle' | head -1)
+          echo "FILE: $f"
+          sed -n '50,65p' "$f"
+          echo "--- patching ---"
+          sed -i 's/\.all/.configureEach/g' "$f"
+          sed -n '50,65p' "$f"
       - name: Build release APK
         run: flutter build apk --release
       - name: Archive APK and source revision
