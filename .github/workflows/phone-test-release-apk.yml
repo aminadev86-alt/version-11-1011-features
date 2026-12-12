@@ -46,9 +46,7 @@ jobs:
           echo "=== BEFORE ==="
           cat "$f"
           echo "=== PATCHING ==="
-          sed -i 's/configurations\.all/configurations.configureEach/g' "$f"
-          sed -i 's/buildTypes\.all/buildTypes.configureEach/g' "$f"
-          sed -i 's/android\.buildTypes\.all/android.buildTypes.configureEach/g' "$f"
+          sed -i 's/for (def configuration : configurations\.all)/for (def configuration : configurations)/g' "$f"
           echo "=== AFTER ==="
           cat "$f"
       - name: Build release APK
