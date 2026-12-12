@@ -20,13 +20,13 @@ subprojects {
 }
 subprojects {
     plugins.withId("com.android.library") {
-        extensions.configure<com.android.build.api.dsl.LibraryExtension> {
-            compileSdk = 37
+        extensions.configure<com.android.build.gradle.LibraryExtension> {
+            compileSdkVersion(37)
         }
     }
     plugins.withId("com.android.application") {
-        extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
-            compileSdk = 37
+        extensions.configure<com.android.build.gradle.AppExtension> {
+            compileSdkVersion(37)
         }
     }
 }
