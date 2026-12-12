@@ -1,0 +1,80 @@
+name: Phone Test Release APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'flutter code 2/**'
+      - '.github/workflows/phone-test-release-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: flutter code 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: |
+          for tool_dir in /usr/share/dotnet /usr/local/share/powershell /opt/ghc; do
+            if [ -d "$tool_dir" ]; then sudo rm -rf -- "$tool_dir"; fi
+          done
+          docker image prune --all --force || true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter dependencies
+        run: flutter pub get
+      - name: Create temporary signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          password="$(openssl rand -hex 24)"
+          keytool -genkeypair -noprompt \
+            -keystore android/app/phone-test-release.jks \
+            -storepass "$password" -keypass "$password" \
+            -alias enjogerere-phone-test -keyalg RSA -keysize 2048 -validity 3650 \
+            -dname "CN=Enjogerere Phone Test,O=Enjogerere,C=UG"
+          cat > android/key.properties <<EOF
+          storeFile=phone-test-release.jks
+          storePassword=$password
+          keyAlias=enjogerere-phone-test
+          keyPassword=$password
+          EOF
+      - name: Build release APK
+        run: flutter build apk --release
+      - name: Verify APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$apk"
+          sha256sum "$apk"
+      - name: Record provenance
+        shell: bash
+        run: |
+          cd build/app/outputs/flutter-apk
+          git rev-parse HEAD > SOURCE_COMMIT.txt
+          echo "release" > BUILD_MODE.txt
+      - name: Upload phone release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: enjogerere-phone-test-release-apk
+          path: |
+            flutter code 2/build/app/outputs/flutter-apk/app-release.apk
+            flutter code 2/build/app/outputs/flutter-apk/SOURCE_COMMIT.txt
+            flutter code 2/build/app/outputs/flutter-apk/BUILD_MODE.txt
+          if-no-files-found: error
+          retention-days: 14
