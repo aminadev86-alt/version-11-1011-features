@@ -137,8 +137,6 @@ Future<void> main() async {
   printLog("App Started!!!");
 
   if (!kIsWeb) {
-    await AdHelper().initGoogleMobileAds();
-
     /* Initialize Hive Start */
     final appDocumentDir = await getApplicationDocumentsDirectory();
     printLog("appDocumentDir Path ==> ${appDocumentDir.path}");

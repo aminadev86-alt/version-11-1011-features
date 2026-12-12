@@ -69,7 +69,6 @@ dependencies:
   firebase_auth_platform_interface: ^8.1.6
   onesignal_flutter: ^5.4.1
   firebase_messaging: ^16.1.1
-  google_mobile_ads: ^5.2.0
   flutter_cors: ^1.5.0
   # Firebase - OneSignal
   # Download
