@@ -19,12 +19,14 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 subprojects {
-    afterEvaluate {
-        extensions.findByName("android")?.let { android ->
-            try {
-                android::class.java.getMethod("setCompileSdkVersion", Int::class.javaPrimitiveType)
-                    .invoke(android, 37)
-            } catch (_: Exception) { }
+    plugins.withId("com.android.library") {
+        extensions.configure<com.android.build.gradle.LibraryExtension> {
+            compileSdk = 37
+        }
+    }
+    plugins.withId("com.android.application") {
+        extensions.configure<com.android.build.gradle.AppExtension> {
+            compileSdk = 37
         }
     }
 }
