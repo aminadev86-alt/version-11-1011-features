@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.enjogerere.app"
+    namespace = "com.enjogerere.app.test"
     compileSdk = 36
     ndkVersion = "28.2.13676358"
 
@@ -33,7 +33,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.enjogerere.app"
+        applicationId = "com.enjogerere.app.test"
         minSdk = 25
         targetSdk = 36
         versionCode = providers.gradleProperty("playStoreVersionCode").orNull?.toInt() ?: 11

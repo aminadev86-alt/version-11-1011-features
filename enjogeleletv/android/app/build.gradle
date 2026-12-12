@@ -41,7 +41,7 @@ if (keystorePropertiesFile.exists()) {
 // apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 
 android {
-    namespace "com.enjogerere.app"
+    namespace "com.enjogerere.app.test"
     compileSdkVersion 36
 
     compileOptions {
@@ -58,7 +58,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.enjogerere.app"
+        applicationId "com.enjogerere.app.test"
         minSdkVersion Math.max(24, flutter.minSdkVersion)
         targetSdkVersion 36
         versionCode Integer.parseInt(System.getenv("TV_BUILD_NUMBER") ?: "1011")

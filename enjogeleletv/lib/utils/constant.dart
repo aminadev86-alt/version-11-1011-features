@@ -3,11 +3,11 @@ import 'package:enjogerere/model/subtitlemodel.dart';
 
 class Constant {
   static const String baseurl =
-      'https://roman.enjogerere.com/api/'; //Copy from the Admin Panel and paste here
+      'https://admin.enjogerere.com/api/'; //Copy from the Admin Panel and paste here
   static String? apiToken = "";
 
-  static String? appName = "Enjogerere";
-  static String? appPackageName = "com.enjogerere.app";
+  static String? appName = "Enjogerere Test";
+  static String? appPackageName = "com.enjogerere.app.test";
   static String? appleAppId = "";
 
   /* Constant for TV check */

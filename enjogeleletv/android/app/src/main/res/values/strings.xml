@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">enjogerere</string>
+    <string name="app_name">Enjogerere Test</string>
 
     <!-- Example: Sets all OneSignal notification's accent color to Green by default.  -->
     <!-- Color format is in ARGB. -->

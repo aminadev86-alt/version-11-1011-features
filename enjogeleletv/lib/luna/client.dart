@@ -41,7 +41,7 @@ class LunaClient {
   static final instance = LunaClient();
   static const testBuild = bool.fromEnvironment('LUNA_TEST_BUILD');
   static const defaultBase = String.fromEnvironment('LUNA_API_BASE',
-      defaultValue: 'https://roman.enjogerere.com/api/luna/v1/');
+      defaultValue: 'https://admin.enjogerere.com/api/luna/v1/');
   final Dio dio;
   final LunaVault vault;
   final Uri base;

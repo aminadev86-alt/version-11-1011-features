@@ -3,13 +3,13 @@ import '../model/qualitymodel.dart';
 import '../model/subtitlemodel.dart';
 
 class Constant {
-  static String baseUrl = 'https://roman.enjogerere.com/api/';
+  static String baseUrl = 'https://admin.enjogerere.com/api/';
   static String apiToken =
       ''; // Replace with your API Token (Get from Admin panel)
 
-  static String appName = "Enjogerere";
+  static String appName = "Enjogerere Test";
   static String appPackageName =
-      "com.enjogerere.app"; // This is used for PIP channel
+      "com.enjogerere.app.test"; // This is used for PIP channel
   static String appleAppId = ""; // This is used for Appstore iOS App redirect
   static String appVersion = "";
 

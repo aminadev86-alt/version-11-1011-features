@@ -12,7 +12,7 @@
         android:required="true" />
 
    <application
-        android:label="Enjogerere"
+        android:label="Enjogerere Test"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:banner="@mipmap/ic_banner"
