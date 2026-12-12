@@ -35,11 +35,13 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.41.0'
           channel: stable
           cache: true
       - name: Flutter dependencies
         run: flutter pub get
+      - name: Patch google_mobile_ads for Gradle 9
+        run: |
+          find "$HOME/.pub-cache" -path '*google_mobile_ads*' -name 'build.gradle' -print -exec sed -i 's/\.all {/.configureEach {/g' {} \;
       - name: Build release APK
         run: flutter build apk --release
       - name: Archive APK and source revision
