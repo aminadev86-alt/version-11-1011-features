@@ -35,12 +35,13 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.38.0'
           channel: stable
           cache: true
       - name: Flutter dependencies
         run: flutter pub get
       - name: Build release APK
-        run: flutter build apk --release --android-skip-build-dependency-validation
+        run: flutter build apk --release
       - name: Archive APK and source revision
         if: success()
         run: |
