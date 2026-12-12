@@ -1,0 +1,38 @@
+{
+  "timestamp_eat": "2026-11-09T06:36:27.186+03:00",
+  "feature_id": "ENJ-UI-013",
+  "reason": "Repair catalogue tab layout and subscription access; add Android download progress and explicit TMDB badge data",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "eb04c69aaba73e2890905c9920dfb70caf5547dc",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/pages/myspace.dart",
+    "flutter code 2/lib/pages/settings.dart",
+    "flutter code 2/lib/pages/find.dart",
+    "flutter code 2/lib/model/searchmodel.dart",
+    "flutter code 2/lib/model/sectionlistmodel.dart",
+    "enjogeleletv/lib/model/tv_tile_metadata.dart",
+    "flutter code 2/lib/widget/phone_poster_badge.dart",
+    "flutter code 2/lib/services/persistent_offline_downloads.dart",
+    "flutter code 2/android/app/src/main/kotlin/com/enjogerere/app/MainActivity.kt",
+    "flutter code 2/lib/webservice/apiservices.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-phone-acceptance-repairs.json",
+    "flutter code 2/lib/widget/content_section_widget.dart"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Roman unscoped VJ metadata matching and TMDB catalogue backfill require server work.",
+    "Android scheduler stop reason unknown; device acceptance pending.",
+    "Checkout and download CTA safe area still require verification.",
+    "First phone CI exposed a cache regression; independent review and TMDB fields restore the existing cache contract."
+  ]
+}

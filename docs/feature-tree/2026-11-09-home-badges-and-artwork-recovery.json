@@ -1,0 +1,39 @@
+{
+  "timestamp_eat": "2026-11-09T09:49:00.072+03:00",
+  "feature_id": "ENJ-UI-017",
+  "reason": "Time-limited single Home badges, subtle shelf headings, remove obsolete bottom gap, and recover failed cast artwork on phone and TV",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "c800bcaab521b9367d3febf7f8f6eb8822064874",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/model/phone_poster_decoration.dart",
+    "flutter code 2/lib/model/sectionlistmodel.dart",
+    "flutter code 2/lib/widget/content_section_widget.dart",
+    "flutter code 2/lib/widget/phone_poster_badge.dart",
+    "flutter code 2/lib/model/poster_presentation.dart",
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/widget/ai_section_widget.dart",
+    "flutter code 2/lib/model/sectionbannermodel.dart",
+    "flutter code 2/test/phone_poster_decoration_test.dart",
+    "flutter code 2/lib/pages/contentvideodetails.dart",
+    "flutter code 2/lib/pages/contentshowdetails.dart",
+    "flutter code 2/lib/widget/mynetworkimg.dart",
+    "flutter code 2/lib/widget/castcrew.dart",
+    "enjogeleletv/lib/widget/castcrew.dart",
+    "enjogeleletv/lib/widget/mynetworkimg.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-home-badges-and-artwork-recovery.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Backend metadata candidate 844ed39 is isolated and not deployed. Roman must supply latest_episode_published_at and trending_until for automatic episode and trend badges.",
+    "Verify same-URL cast recovery and final shelf spacing on phone and TV."
+  ]
+}

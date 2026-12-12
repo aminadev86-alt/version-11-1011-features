@@ -1,0 +1,26 @@
+{
+  "timestamp_eat": "2026-11-09T11:42:15.593+03:00",
+  "feature_id": "ENJ-UI-022",
+  "reason": "Use the shared admin badge on Classic Search and require an explicit position on TV editorial rules.",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "74591b22fe90c8bc14145dd95d1628c50465e593",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    "flutter code 2/lib/pages/find.dart",
+    "enjogeleletv/lib/model/phone_poster_decoration.dart",
+    "enjogeleletv/test/poster_presentation_test.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-admin-badge-fallback-cleanup.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Verify configured badge display on the physical phone and TV."
+  ]
+}

@@ -1,0 +1,222 @@
+name: Phone Android validation and builds
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'flutter code 2/**'
+      - '.github/workflows/phone-signed-release-apk.yml'
+  workflow_dispatch:
+    inputs:
+      artifact:
+        description: Android artifact to build
+        type: choice
+        options: [apk, profile, aab]
+        default: apk
+      version_code:
+        description: Unused Play Console version code (AAB only)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phone-signed-release-${{ github.ref }}-${{ inputs.artifact || 'validation' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  phone-signed-release:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ARTIFACT: ${{ inputs.artifact || ((github.event.action == 'synchronize' && github.head_ref == 'infra/final-poster-controls-20261109' && github.event.before == '5711cf3b194a972a18a8f4f49159bc055aae6642') && 'profile') || ((github.head_ref == 'infra/phone-release-candidate' || github.head_ref == 'infra/phone-ui-adoption' || github.head_ref == 'infra/phone-romano-acceptance-20261108') && 'profile') || 'validation' }}
+      ROMANO_ACCEPTANCE: ${{ (github.head_ref || github.ref_name) == 'infra/phone-romano-acceptance-20261108' || (github.event_name == 'workflow_dispatch' && github.ref_name == 'infra/final-poster-controls-20261109') || (github.event.action == 'synchronize' && github.head_ref == 'infra/final-poster-controls-20261109' && github.event.before == '5711cf3b194a972a18a8f4f49159bc055aae6642') }}
+      SIGNED_BUILD: ${{ github.event_name == 'workflow_dispatch' && (inputs.artifact == 'apk' || inputs.artifact == 'aab') }}
+    defaults:
+      run:
+        working-directory: flutter code 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Require profile mode for Romano acceptance
+        if: env.ROMANO_ACCEPTANCE == 'true'
+        run: test "$ARTIFACT" = profile
+      - name: Validate AAB version code
+        if: env.ARTIFACT == 'aab'
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          if [[ ! "$VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] || (( VERSION_CODE > 2100000000 )); then
+            echo 'Supply an unused Play Console version code from 1 to 2100000000.' >&2
+            exit 1
+          fi
+      - name: Verify signing secrets are configured before installing toolchains
+        if: env.SIGNED_BUILD == 'true'
+        env:
+          PHONE_KEYSTORE_BASE64: ${{ secrets.PHONE_KEYSTORE_BASE64 }}
+          PHONE_KEYSTORE_PASSWORD: ${{ secrets.PHONE_KEYSTORE_PASSWORD }}
+          PHONE_KEY_ALIAS: ${{ secrets.PHONE_KEY_ALIAS }}
+          PHONE_KEY_PASSWORD: ${{ secrets.PHONE_KEY_PASSWORD }}
+        run: |
+          for required in PHONE_KEYSTORE_BASE64 PHONE_KEYSTORE_PASSWORD PHONE_KEY_ALIAS PHONE_KEY_PASSWORD; do
+            if [ -z "${!required:-}" ]; then
+              echo "Missing GitHub Actions secret: $required" >&2
+              exit 1
+            fi
+          done
+      - name: Free disk space for Flutter and Android NDK
+        run: |
+          for tool_dir in /usr/share/dotnet /usr/local/share/powershell /opt/ghc; do
+            if [ -d "$tool_dir" ]; then sudo rm -rf -- "$tool_dir"; fi
+          done
+          docker image prune --all --force || true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Reject bundled Firebase service account
+        run: |
+          if grep -rEq --include='*.json' '"type"[[:space:]]*:[[:space:]]*"service_account"' assets android/app/src; then
+            echo 'Service account credentials belong on the server.' >&2
+            exit 1
+          fi
+      - name: Resolve Flutter dependencies
+        run: flutter pub get
+      - name: Analyze and test candidate
+        if: github.event_name == 'pull_request'
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test
+      - name: Test download entitlements and interruption recovery
+        if: env.SIGNED_BUILD == 'true'
+        run: flutter test test/download_entitlement_test.dart test/download_interruption_test.dart
+      - name: Install verified bundletool
+        if: env.ARTIFACT == 'aab'
+        run: |
+          bundletool="$RUNNER_TEMP/bundletool.jar"
+          curl -fsSL --retry 3 -o "$bundletool" \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $bundletool" | sha256sum --check
+      - name: Load signing material from GitHub Secrets
+        if: env.SIGNED_BUILD == 'true'
+        env:
+          PHONE_KEYSTORE_BASE64: ${{ secrets.PHONE_KEYSTORE_BASE64 }}
+          PHONE_KEYSTORE_PASSWORD: ${{ secrets.PHONE_KEYSTORE_PASSWORD }}
+          PHONE_KEY_ALIAS: ${{ secrets.PHONE_KEY_ALIAS }}
+          PHONE_KEY_PASSWORD: ${{ secrets.PHONE_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$PHONE_KEYSTORE_BASE64" | base64 --decode > android/app/phone-release.jks
+          test -s android/app/phone-release.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=%s\n' \
+            "$PHONE_KEYSTORE_PASSWORD" "$PHONE_KEY_PASSWORD" "$PHONE_KEY_ALIAS" \
+            'phone-release.jks' > android/key.properties
+          chmod 600 android/app/phone-release.jks android/key.properties
+      - name: Build Android artifact
+        if: env.ARTIFACT != 'validation'
+        env:
+          ORG_GRADLE_PROJECT_playStoreVersionCode: ${{ inputs.version_code }}
+        run: |
+          case "$ARTIFACT" in
+            apk)
+              unset ORG_GRADLE_PROJECT_playStoreVersionCode
+              flutter build apk --release
+              ;;
+            profile)
+              unset ORG_GRADLE_PROJECT_playStoreVersionCode
+              if [[ "$ROMANO_ACCEPTANCE" == true ]]; then
+                flutter build apk --profile --target-platform android-arm64 --dart-define=ENJOGERERE_UI_ADOPTION=true --dart-define=ENJOGERERE_ROMANO_STAGING=true
+              elif [[ "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-}}" == "infra/phone-ui-adoption" ]]; then
+                flutter build apk --profile --target-platform android-arm64 --dart-define=ENJOGERERE_UI_ADOPTION=true
+              else
+                flutter build apk --profile --target-platform android-arm64
+              fi
+              ;;
+            aab) flutter build appbundle --release ;;
+          esac
+      - name: Verify Romano endpoint in compiled APK
+        if: env.ROMANO_ACCEPTANCE == 'true'
+        run: |
+          apk='build/app/outputs/flutter-apk/app-profile.apk'
+          unzip -p "$apk" lib/arm64-v8a/libapp.so > "$RUNNER_TEMP/romano-libapp.so"
+          LC_ALL=C grep -aFq 'https://roman.enjogerere.com:8443/api/' "$RUNNER_TEMP/romano-libapp.so"
+          printf '%s\n' 'https://roman.enjogerere.com:8443/api/' > build/app/outputs/flutter-apk/API_BACKEND.txt
+      - name: Verify APK signature and archive provenance
+        if: env.ARTIFACT == 'apk' || env.ARTIFACT == 'profile'
+        run: |
+          output_dir='build/app/outputs/flutter-apk'
+          mode=release
+          if [[ "$ARTIFACT" == profile ]]; then mode=profile; fi
+          cd "$output_dir"
+          git rev-parse HEAD > SOURCE_COMMIT.txt
+          echo "$mode" > BUILD_MODE.txt
+          sha256sum "app-$mode.apk" > APK_SHA256.txt
+          apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          "$apksigner" verify --verbose --print-certs "app-$mode.apk" > SIGNING_CERT.txt
+      - name: Verify AAB upload signature, manifest and provenance
+        if: env.ARTIFACT == 'aab'
+        env:
+          PHONE_KEYSTORE_PASSWORD: ${{ secrets.PHONE_KEYSTORE_PASSWORD }}
+          PHONE_KEY_ALIAS: ${{ secrets.PHONE_KEY_ALIAS }}
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          output_dir='build/app/outputs/bundle/release'
+          bundle="$output_dir/app-release.aab"
+          bundletool="$RUNNER_TEMP/bundletool.jar"
+          jarsigner -verify -strict -verbose -certs -keystore android/app/phone-release.jks \
+            -storepass:env PHONE_KEYSTORE_PASSWORD "$bundle" "$PHONE_KEY_ALIAS" > "$output_dir/SIGNING_CERT.txt"
+          java -jar "$bundletool" validate --bundle="$bundle"
+          java -jar "$bundletool" dump manifest --bundle="$bundle" > "$output_dir/ANDROID_MANIFEST.xml"
+          python3 - "$output_dir/ANDROID_MANIFEST.xml" "$VERSION_CODE" <<'PY'
+          import sys
+          from xml.etree import ElementTree
+
+          manifest = ElementTree.parse(sys.argv[1]).getroot()
+          android = "{http://schemas.android.com/apk/res/android}"
+          application = manifest.find("application")
+          if (manifest.get("package") != "com.enjogerere.app"
+              or manifest.get(android + "versionCode") != sys.argv[2]
+              or application is None
+              or application.get(android + "debuggable") == "true"):
+              raise SystemExit("Unexpected package, version code, or debug manifest.")
+          PY
+          cd "$output_dir"
+          git rev-parse HEAD > SOURCE_COMMIT.txt
+          sha256sum app-release.aab > AAB_SHA256.txt
+      - uses: actions/upload-artifact@v4
+        if: env.ARTIFACT == 'apk' || env.ARTIFACT == 'profile'
+        with:
+          name: ${{ env.ROMANO_ACCEPTANCE == 'true' && 'enjogerere-romano-staging-profile-apk' || (env.ARTIFACT == 'apk' && 'phone-stable-signed-release-apk' || 'enjogerere-phone-profile-apk') }}
+          path: |
+            flutter code 2/build/app/outputs/flutter-apk/app-${{ env.ARTIFACT == 'apk' && 'release' || 'profile' }}.apk
+            flutter code 2/build/app/outputs/flutter-apk/APK_SHA256.txt
+            flutter code 2/build/app/outputs/flutter-apk/SOURCE_COMMIT.txt
+            flutter code 2/build/app/outputs/flutter-apk/SIGNING_CERT.txt
+            flutter code 2/build/app/outputs/flutter-apk/BUILD_MODE.txt
+            flutter code 2/build/app/outputs/flutter-apk/API_BACKEND.txt
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: env.ARTIFACT == 'aab'
+        with:
+          name: enjogerere-phone-play-store-aab
+          path: |
+            flutter code 2/build/app/outputs/bundle/release/app-release.aab
+            flutter code 2/build/app/outputs/bundle/release/AAB_SHA256.txt
+            flutter code 2/build/app/outputs/bundle/release/SOURCE_COMMIT.txt
+            flutter code 2/build/app/outputs/bundle/release/SIGNING_CERT.txt
+            flutter code 2/build/app/outputs/bundle/release/ANDROID_MANIFEST.xml
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove ephemeral signing inputs
+        if: always()
+        run: |
+          if [ -f android/app/phone-release.jks ]; then shred -u android/app/phone-release.jks || true; fi
+          if [ -f android/key.properties ]; then shred -u android/key.properties || true; fi

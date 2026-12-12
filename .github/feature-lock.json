@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "feature_id": "ENJ-INFRA-PLAY-FORM-FACTOR-20261118",
+  "feature_vector": "infra",
+  "reason": "Remove TV launcher eligibility from the separate Phone build and retain TV Home reconciliation for the single Play listing.",
+  "source_branch": "main",
+  "source_commit": "ee6ed058e50e921be476702caedad69d99f64e89",
+  "target_branch": "main",
+  "target_environment": "none",
+  "allowed_paths": [
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-18-tv-home-final-alignment.json",
+    "enjogeleletv/lib/pages/home.dart",
+    "enjogeleletv/lib/pages/tvhome.dart",
+    "enjogeleletv/test/tv_cinematic_capture_test.dart",
+    "enjogeleletv/test/tv_ux_repair_test.dart",
+    "flutter code 2/android/app/src/main/AndroidManifest.xml",
+    "docs/feature-tree/2026-11-18-play-form-factor-targeting.json",
+    "docs/release/PHONE-FINAL-COMPLETENESS-20261117.json",
+    "tools/ci/check_release_candidate.py",
+    "enjogeleletv/lib/widget/tv_title_artwork.dart",
+    "docs/feature-tree/2026-11-18-tv-compact-artwork-alignment.json",
+    "enjogeleletv/android/app/build.gradle",
+    "docs/feature-tree/2026-11-18-tv-release-abi-alignment.json"
+  ],
+  "protected_components": [
+    "backend-reference/**",
+    "tools/tv/backend-*/**",
+    "**/utils/constant.dart",
+    "**/utils/constants.dart",
+    "AGENTS.md",
+    "enjogeleletv/android/**",
+    "flutter code 2/**",
+    "packages/**"
+  ],
+  "acceptance_tests": [
+    "Remote Home transitions at 960x540 and 1280x720",
+    "Strict comparison against approved references",
+    "Physical TV acceptance without changing Phone source",
+    "Verify merged Phone and TV manifests and validate a dedicated TV track in Play Console"
+  ]
+}

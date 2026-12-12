@@ -1,0 +1,26 @@
+{
+  "timestamp_eat": "2026-11-09T02:14:54.208+03:00",
+  "feature_id": "ENJ-OFFLINE-009",
+  "reason": "Keep episode rows visible during downloads, avoid duplicate alerts and surface progress",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "881b7207aeea76e456a574597d106bfb1ab9f46e",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/widget/episodebyseason.dart",
+    "flutter code 2/lib/services/persistent_offline_downloads.dart",
+    "flutter code 2/lib/webservice/apiservices.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-episode-download-feedback.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Actual Roman transfer failure and Android shade delivery require device evidence."
+  ]
+}

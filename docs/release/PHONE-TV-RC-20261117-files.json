@@ -1,0 +1,3114 @@
+{
+  "timestamp_eat": "2026-11-17T08:29:13+03:00",
+  "base": "046231883caa9a73c075e1a0ce8295b06c5117ec",
+  "branch": "infra/phone-tv-release-candidate-20261117",
+  "sources": [
+    {
+      "source": "PR #26",
+      "sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "merge_base": "6b29cc826cfe8d3e5b40bce1e20770aa1c5a1170",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "PR #25",
+      "sha": "ca1a6e182832acc441435ff07857ee4b507d819c",
+      "merge_base": "6b29cc826cfe8d3e5b40bce1e20770aa1c5a1170",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "PR #18",
+      "sha": "75ea35c3eaf65b05896032bdd3d229891a4c9e26",
+      "merge_base": "34c8d4294b4cb381c942b435e810ab13235f29df",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "PR #17",
+      "sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "merge_base": "69bd7412dc1d2ccb44fee68d3d09dae155ab7901",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "PR #16",
+      "sha": "5defbd2a6a0f8aa71e1e8f8b1ddd8a24563d9049",
+      "merge_base": "69bd7412dc1d2ccb44fee68d3d09dae155ab7901",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "PR #15",
+      "sha": "72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5",
+      "merge_base": "69bd7412dc1d2ccb44fee68d3d09dae155ab7901",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "PR #14",
+      "sha": "751adbacb550098bc357ed55baaa0ee66aca9b5f",
+      "merge_base": "69bd7412dc1d2ccb44fee68d3d09dae155ab7901",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "PR #11",
+      "sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "merge_base": "57098d2de86becac4d85bd19822ae0cf5778e823",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "merge_base": "046231883caa9a73c075e1a0ce8295b06c5117ec",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "TV preview: feature/ui-tv-complete-20261111",
+      "sha": "9984c56eded6751c7025b4e5fa89a811b5916134",
+      "merge_base": "6b29cc826cfe8d3e5b40bce1e20770aa1c5a1170",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "TV release: fix/tv-release-20261111",
+      "sha": "16fbd85439e9aa114fba64a5f112302436621816",
+      "merge_base": "16fbd85439e9aa114fba64a5f112302436621816",
+      "ancestor_of_main": true
+    },
+    {
+      "source": "TV/phone title artwork",
+      "sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "merge_base": "69bd7412dc1d2ccb44fee68d3d09dae155ab7901",
+      "ancestor_of_main": false
+    },
+    {
+      "source": "Roman playback reference",
+      "sha": "ec3651a31f4884d44d16500fc862088a1d3d003e",
+      "merge_base": "ec3651a31f4884d44d16500fc862088a1d3d003e",
+      "ancestor_of_main": true
+    },
+    {
+      "source": "TV/phone physical workflow",
+      "sha": "21647efbef8f223721d060edde23dccbe4402fdf",
+      "merge_base": "b862e3bfccc1e8c983f653211805bbcf8fa48651",
+      "ancestor_of_main": false
+    }
+  ],
+  "files": [
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": ".github/feature-lock.json",
+      "decision": "REPLACE CONTRACT",
+      "reason": "Use owner-authorized RC contract pinned to current main, never an old feature manifest.",
+      "source_blob": "a085950f70983eea248d4abfca93300a03934208",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": ".github/workflows/phone-signed-release-apk.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "ea4fcc97762125b1643b318cad3db4c493a013b9",
+      "main_blob": "45a7ff86926a1bb43a51a1b2e8c865af6f01ead7",
+      "candidate_sha256": "96b2fc283312f98585c3267701207a0bb4e58b8425623942671bf0e297047d68"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "docs/feature-tree/2026-11-10-payment-repair.json",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "075bade4a7c8aec4b43168f386b275238aca113f",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/lib/model/paymentoptionmodel.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "5434d1ace0f73eb6da4d54b88a6a55493386f59a",
+      "main_blob": "5434d1ace0f73eb6da4d54b88a6a55493386f59a",
+      "candidate_sha256": "5c8363972b9a409ce73a86add237a8e3b132326d7996c3b7a9c8a8970bae3582"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/lib/model/subscriptionmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "3ad3110ef72eaf63e46dab68406ba9cca45c1960",
+      "main_blob": "717e89e6a1b181b0efe0bae3ccd184612c0fa368",
+      "candidate_sha256": "195b500283ac6ee82b1e678844f4ee7a2f23de93a128cc1dc6e89566f7e9c20c"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/lib/provider/paymentprovider.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "658daefddcb345cc58a5d0b854d59c8d376a33c3",
+      "main_blob": "658daefddcb345cc58a5d0b854d59c8d376a33c3",
+      "candidate_sha256": "d749a5463b926b84d793bf1a945058f797d30d2a88172fc4861f1cb7e82b87e9"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/lib/provider/subscriptionprovider.dart",
+      "decision": "SURGICAL MERGE",
+      "reason": "Carry PR26 plan retry/generation handling and separate active requests from existing navigation loading spinner; preserve original 11 payment tests and add 3 navigation/concurrency/lifecycle regressions.",
+      "source_blob": "0e23c7d419c891a17ca409245e7cac879dda645c",
+      "main_blob": "17e115926ca16c61c34332a1e0ca538051e8659c",
+      "candidate_sha256": "0ca47d43eefd168ec4909f43e529104ef17a8866a7dab68a00f1eef20b7616d3"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/lib/subscription/allpayment.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "07dc0fc3ec0ae8d7875a918c77e5f2e1a5bc7167",
+      "main_blob": "2209821221350eb65df73729d6cad6da42c44111",
+      "candidate_sha256": "13174e1812267ff6c4a32d4aae2d58d0ff15ba1d50923ac50347cac43c045e4b"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/lib/subscription/subscription.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "a1f341438aa765c920c0574a4090f449ddd6314b",
+      "main_blob": "8ca2e999db5df0816a8291fd27cb628b1adda021",
+      "candidate_sha256": "d0888e50791e4462a5f173d397b2c5a800cc6bc7c5a21e17be55430cd6e5e7e0"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/lib/webservice/apiservices.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "dd79c112e7f2445913f31eeadac0e1f08860eccc",
+      "main_blob": "84d922dca29ae94b3f26a90caf25bef2d9e6f28c",
+      "candidate_sha256": "ff873ca94bdbaf832350e39741ccb4f730d407dce84d4fea25aa2026fc36935f"
+    },
+    {
+      "source": "PR #26",
+      "source_sha": "84c913c6143355f0467b5b6a94bbc8fd34ebc501",
+      "path": "flutter code 2/test/payment_repair_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "5018ba39238de1bda8eb2b3ced88d8c60ffbe021",
+      "main_blob": null,
+      "candidate_sha256": "dd3d0aa93bdef11933beddf3f2659ef2a783ed06f9f8c27628b1ef87f60b406e"
+    },
+    {
+      "source": "PR #25",
+      "source_sha": "ca1a6e182832acc441435ff07857ee4b507d819c",
+      "path": ".github/feature-lock.json",
+      "decision": "REPLACE CONTRACT",
+      "reason": "Use owner-authorized RC contract pinned to current main, never an old feature manifest.",
+      "source_blob": "81a026658a38d4e6035921fbe3ca9eeb754ddabf",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "PR #25",
+      "source_sha": "ca1a6e182832acc441435ff07857ee4b507d819c",
+      "path": "docs/feature-tree/2026-11-09-phone-greeting-banner-title.json",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "77c4403d14f842adfadba2ebd5e6e278340abfef",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #25",
+      "source_sha": "ca1a6e182832acc441435ff07857ee4b507d819c",
+      "path": "flutter code 2/lib/pages/home.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "d0cf824446575b94ae54eea9235e0f26cccc51af",
+      "main_blob": "ca59b9d308f48b77809fcf42b799041f27a4a189",
+      "candidate_sha256": "0cf3cead9f36e28016cf5484474930551d869a291aead0e322330e94b5f20f0c"
+    },
+    {
+      "source": "PR #18",
+      "source_sha": "75ea35c3eaf65b05896032bdd3d229891a4c9e26",
+      "path": ".github/feature-lock.json",
+      "decision": "REPLACE CONTRACT",
+      "reason": "Use owner-authorized RC contract pinned to current main, never an old feature manifest.",
+      "source_blob": "861ff6123a352d68419d870c0544e71dcb03ea74",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "PR #18",
+      "source_sha": "75ea35c3eaf65b05896032bdd3d229891a4c9e26",
+      "path": "docs/feature-tree/2026-11-07-phone-playstore-tracker.json",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "a097e6dd1a3747fa5e0484e5ca30f33f65c30700",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #18",
+      "source_sha": "75ea35c3eaf65b05896032bdd3d229891a4c9e26",
+      "path": "docs/quality/PLAYSTORE_PHONE_FINAL_GATE.md",
+      "decision": "KEEP NEWER",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "e328296f94760e1a68e403b4e0a3a9790b8b3143",
+      "main_blob": "3e6597189824d15bc6351e96b12cd2863b27b45b",
+      "candidate_sha256": "423d4b2433dc691596dbe034e043840e3ca74044295cb7a32f067e2742264fec"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": ".github/feature-lock.json",
+      "decision": "REPLACE CONTRACT",
+      "reason": "Use owner-authorized RC contract pinned to current main, never an old feature manifest.",
+      "source_blob": "5e425b63fd2412748fafb33be25f23f205174631",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "docs/feature-tree/2026-11-07-offline-download-notifications.md",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "e73bd52ff891e22ec8f1f62151753471c67cf95b",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "docs/feature-tree/2026-11-07-offline-notification-runtime.md",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "45542c965e691817da8cc391e0c776b35c2df489",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/android/app/src/main/AndroidManifest.xml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b2e5d816d295ee0360be6e7ab62ffd2cf9e4ae42",
+      "main_blob": "bf878ee30ec3b98a9e4c919233d6964d589e2f0c",
+      "candidate_sha256": "68190363a363224bc9c609099e41bb1d01fb52c3557fbd79bad54bdda9443801"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/main.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "345f8bf5edb3f8019339f94588c6a0ee799cc432",
+      "main_blob": "b6aa425b28e6ff0f3999018eab92cfe2c02b3802",
+      "candidate_sha256": "f7cacb4e7776b4891f94af42edd40ad8dd42131168c1d3944edc116b57b41974"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/model/download_episode_filter.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "fc579e0bcf08c3c14384136212628d406b400568",
+      "main_blob": "fc579e0bcf08c3c14384136212628d406b400568",
+      "candidate_sha256": "310f3906090eb789314dcfc4ff0d9c6e824bfc0a03acab2c86ae95d818b83a86"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/pages/mydownloads.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "4212f4b2c46944c6cbb9ea3b6d6d7c4404b7d230",
+      "main_blob": "6d25f8716a94fbc7ca834aacfc4a43bd5a16ba14",
+      "candidate_sha256": "d35773f473184e9e9250d42a0d0ab05f9d4562e22e4aaf3c5b2ce77f72320891"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/pages/myepisodedownloads.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "c45038248e37478dacf9d7ad34bcdaf222f8188b",
+      "main_blob": "c45038248e37478dacf9d7ad34bcdaf222f8188b",
+      "candidate_sha256": "d3cdccd02ec2ecd8695b124d80115e70699829a6589b9b02635a63e25433037e"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/provider/videodownloadprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "939dcafdee93b150daa9f9b220311f0cad8c0fd3",
+      "main_blob": "4e04a34e8db30f030f1ee13bd9004341f4157fb9",
+      "candidate_sha256": "529199e5f6ee8345a54b18f473c5bd9cd0f7b1280292c4bca52d60f3734c9c18"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/services/persistent_offline_downloads.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "44bc68442e2a29ccd13d6fad706ad0a930c479f6",
+      "main_blob": "239213c24e81adc70331e9c7126ff41774b7eb1f",
+      "candidate_sha256": "6f0eb8a8d14322473a1d15bc037afb2b2b8d17ef5ee458f1d118e0fae23f7ecc"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/utils/utils.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "4e7d7d431ab19f7e029fc51d42ba334d3cb477f9",
+      "main_blob": "70442635cf31af0a20e63e9e352241b42c050d55",
+      "candidate_sha256": "36faefef06ea4f31ad908d13611e4d283e7f126f45b3b94bd1e621d0f4fac20c"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/webservice/apiservices.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "a5a6a862b933273c8be655ec11befec22e369a08",
+      "main_blob": "84d922dca29ae94b3f26a90caf25bef2d9e6f28c",
+      "candidate_sha256": "ff873ca94bdbaf832350e39741ccb4f730d407dce84d4fea25aa2026fc36935f"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/lib/widget/episodebyseason.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "fd047dcbe8e756d52a89a2d41937b504f720acd1",
+      "main_blob": "bde89bd58fb612029f1ba7045eb4e3cb15cfa3c6",
+      "candidate_sha256": "a910ea8e0461506554850b670e4063c4d596d61e53fadfbd45e6076018bf9fa6"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/pubspec.lock",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "e572a1a60ec293f96a761faaff1957884758ca53",
+      "main_blob": "e572a1a60ec293f96a761faaff1957884758ca53",
+      "candidate_sha256": "13fb0a44a9a9172ec2ea1a3f9839b7c852f4bd80927d56d6955dd5fb3a57d92c"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/pubspec.yaml",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "f388f29ff188db36325deb144b565c13f8c5c121",
+      "main_blob": "f388f29ff188db36325deb144b565c13f8c5c121",
+      "candidate_sha256": "26355d78a5cd09db61b140acb8942f449e4cf75b5df12618fd8f2e8515122582"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/test/download_episode_filter_test.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "2a44a69aad6a5ebd0bcff78aeeeca84c0e2d44dd",
+      "main_blob": "2a44a69aad6a5ebd0bcff78aeeeca84c0e2d44dd",
+      "candidate_sha256": "fe7b97536a0ef16944100537e746509ee99e094522be99c56ef4a9ddf6801d1c"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/test/download_interruption_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "8351dd56fb35d5b6e65a550941e7eb927da3f872",
+      "main_blob": "95b79d6adfaedfd7d5c3dde0eec9a00eeec00d1c",
+      "candidate_sha256": "800d488c49c33bc69d552df96a0f89ea68f1f033ce7cfbad9a14d7c4df1681bd"
+    },
+    {
+      "source": "PR #17",
+      "source_sha": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+      "path": "flutter code 2/test/persistent_download_recovery_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "7e67c8ac5c9e6e72ba9a4bcb6314453d45207415",
+      "main_blob": "9e014b996fe29ded5763c6591c8351e8fcc9d098",
+      "candidate_sha256": "acce14bc0d5e0297110dbc1001efb214007a92d90238c4df32e081405c34e184"
+    },
+    {
+      "source": "PR #16",
+      "source_sha": "5defbd2a6a0f8aa71e1e8f8b1ddd8a24563d9049",
+      "path": ".github/feature-lock.json",
+      "decision": "REPLACE CONTRACT",
+      "reason": "Use owner-authorized RC contract pinned to current main, never an old feature manifest.",
+      "source_blob": "9bdb8f2b19af6a7806e86423905148a61a0135d3",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "PR #16",
+      "source_sha": "5defbd2a6a0f8aa71e1e8f8b1ddd8a24563d9049",
+      "path": "docs/feature-tree/2026-11-07-offline-notification-runtime.md",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "45542c965e691817da8cc391e0c776b35c2df489",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #16",
+      "source_sha": "5defbd2a6a0f8aa71e1e8f8b1ddd8a24563d9049",
+      "path": "flutter code 2/android/app/src/main/AndroidManifest.xml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b2e5d816d295ee0360be6e7ab62ffd2cf9e4ae42",
+      "main_blob": "bf878ee30ec3b98a9e4c919233d6964d589e2f0c",
+      "candidate_sha256": "68190363a363224bc9c609099e41bb1d01fb52c3557fbd79bad54bdda9443801"
+    },
+    {
+      "source": "PR #16",
+      "source_sha": "5defbd2a6a0f8aa71e1e8f8b1ddd8a24563d9049",
+      "path": "flutter code 2/pubspec.lock",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "e572a1a60ec293f96a761faaff1957884758ca53",
+      "main_blob": "e572a1a60ec293f96a761faaff1957884758ca53",
+      "candidate_sha256": "13fb0a44a9a9172ec2ea1a3f9839b7c852f4bd80927d56d6955dd5fb3a57d92c"
+    },
+    {
+      "source": "PR #16",
+      "source_sha": "5defbd2a6a0f8aa71e1e8f8b1ddd8a24563d9049",
+      "path": "flutter code 2/pubspec.yaml",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "f388f29ff188db36325deb144b565c13f8c5c121",
+      "main_blob": "f388f29ff188db36325deb144b565c13f8c5c121",
+      "candidate_sha256": "26355d78a5cd09db61b140acb8942f449e4cf75b5df12618fd8f2e8515122582"
+    },
+    {
+      "source": "PR #15",
+      "source_sha": "72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5",
+      "path": ".github/feature-lock.json",
+      "decision": "REPLACE CONTRACT",
+      "reason": "Use owner-authorized RC contract pinned to current main, never an old feature manifest.",
+      "source_blob": "2cb2a31e30ed15af13997b7efc16092e02f9a8d9",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "PR #15",
+      "source_sha": "72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5",
+      "path": "docs/feature-tree/2026-11-07-offline-episode-download-index.md",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "6f38c48e9e1d885aaa05f7c5b3ed305e1280f999",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #15",
+      "source_sha": "72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5",
+      "path": "flutter code 2/lib/model/download_episode_filter.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "fc579e0bcf08c3c14384136212628d406b400568",
+      "main_blob": "fc579e0bcf08c3c14384136212628d406b400568",
+      "candidate_sha256": "310f3906090eb789314dcfc4ff0d9c6e824bfc0a03acab2c86ae95d818b83a86"
+    },
+    {
+      "source": "PR #15",
+      "source_sha": "72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5",
+      "path": "flutter code 2/lib/pages/myepisodedownloads.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "c45038248e37478dacf9d7ad34bcdaf222f8188b",
+      "main_blob": "c45038248e37478dacf9d7ad34bcdaf222f8188b",
+      "candidate_sha256": "d3cdccd02ec2ecd8695b124d80115e70699829a6589b9b02635a63e25433037e"
+    },
+    {
+      "source": "PR #15",
+      "source_sha": "72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5",
+      "path": "flutter code 2/test/download_episode_filter_test.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "2a44a69aad6a5ebd0bcff78aeeeca84c0e2d44dd",
+      "main_blob": "2a44a69aad6a5ebd0bcff78aeeeca84c0e2d44dd",
+      "candidate_sha256": "fe7b97536a0ef16944100537e746509ee99e094522be99c56ef4a9ddf6801d1c"
+    },
+    {
+      "source": "PR #14",
+      "source_sha": "751adbacb550098bc357ed55baaa0ee66aca9b5f",
+      "path": ".github/feature-lock.json",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "7f392bc776f4ac58ebe276ef3d5117853a9fe527",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "PR #14",
+      "source_sha": "751adbacb550098bc357ed55baaa0ee66aca9b5f",
+      "path": ".github/workflows/connect-physical-test-apks.yml",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "5f63ba2f430c6502525a0da2ae833b61847a2711",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": ".github/workflows/connect-native-compile.yml",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "415ffe229d95e43f1f3515064fa69ced69f9d214",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": ".github/workflows/connect-physical-test-apks.yml",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "3dd69e7e7cb6fd2f3f4094e2e74b6d571c53ae10",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": ".github/workflows/phone-offline-debug-apk.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "3aa1e5f5166f2dffb57ca2abb52e1e7206ad0259",
+      "main_blob": "47cdbee1034a31dc196ca0fa866ae27778c2f799",
+      "candidate_sha256": "bcc6d71baf629b61b97960dba815cc8ac2acf2ef21ab0fee44de8a989be346df"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": ".github/workflows/phone-one-shot-apk.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "d0f17777d69beb8ac33ce42e193f75cb3b20fa5d",
+      "main_blob": "ce057d8111721aaaa3cfbdc1d7482bd35023d888",
+      "candidate_sha256": "559e53253f39669cc9ee80838977ee4f230d8d5a43dec6517108b8d0207b9714"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": ".github/workflows/playback-checks.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "9ccd9f4a7c3bedf622afa67bac89992e32317e7c",
+      "main_blob": "9ce49d540da807f36e791d5fc2216340e5b85bc7",
+      "candidate_sha256": "86e7c719fcea3431a58eaed9996511240e08488e18fac9031372330f2886da7f"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": ".github/workflows/tv-test-apk.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "469a2c3361d22d1a55a41aea66e208a535e5340c",
+      "main_blob": "1aabfed1cf47d3251d79587a2f4b41b692c83b0c",
+      "candidate_sha256": "07594ea4c4a997ed9cb3d3e72c7ebde46d7ad86ec188c0b53b334ba913c4866e"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "docs/PHONE_PRODUCTION_STATUS.md",
+      "decision": "KEEP NEWER",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "3b25b65517d9186c045b0156fe702bd5abe5acee",
+      "main_blob": "6e17744f8893c005b271e39f4465047d1f7ee662",
+      "candidate_sha256": "dc522848249db5d4e3acb77d357b2081c92ceaafa103e1aaabb9b532b5d48844"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "docs/connect-v1-contract.json",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "0a42938c8f3d8f9d351cb629d226318b1c9e8be4",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "docs/connect/APK_READINESS_SCORECARD.md",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "ec5dbe4d4610297c4bb07b7e18013bf201571848",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "docs/connect/IMPLEMENTATION_STATUS.md",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "e31ab7032b8e80f4786a721eb2aeb738e24d2e60",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "docs/connect/PHYSICAL_TEST_BUILD.md",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "463970d95460a64b0a574db34f2a0dd265fa0f5d",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "docs/connect/REQUEST_PHYSICAL_TEST_APKS.md",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "6e4958247c10be607196e75324b9da376b4f8ee6",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/android/app/src/main/AndroidManifest.xml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "0dddd416e9b42e168b9092b8e87e2be375e6510c",
+      "main_blob": "dcfc748d4dab7c48e0f7091ff15f06b5c9f16716",
+      "candidate_sha256": "252a14238d724624f1578ea96007f73215d6d90243c9d9a79ab916f1b0a11924"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/android/app/src/main/kotlin/com/enjogerere/app/ConnectDeviceKeys.kt",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "301254f77c90345bd5196b825b404bba5852e7ea",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/android/app/src/main/kotlin/com/enjogerere/app/ConnectNsd.kt",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "e682b1322918d2cd7877401583e4cdb4661c3bcf",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/android/app/src/main/kotlin/com/enjogerere/app/MainActivity.kt",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b316be5686b51dbe63fbbab507977e83020beae5",
+      "main_blob": "0fab98c791f28960a034cbbf6dfe27615bdb4dde",
+      "candidate_sha256": "ea4788fbe20a37e99d892a7c7986bacff17eda0e1be7f1c8d492a33ff71d9f86"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/assets/ui/presentation-v1.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "483ae19debce6311d819fd5e528f785302ee47bb",
+      "main_blob": "2bd7102a58d540363812beaa9df9e98e64f39289",
+      "candidate_sha256": "c1bac2a271def663096da4965c34ec776e9c571d0edb93b2ce07f1faf9d35724"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/main.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "870604fcc7280a57a448930c538e7c2985745231",
+      "main_blob": "936b64c3dc86dee65d03e22090c414782fc7b0e8",
+      "candidate_sha256": "e0d4af759a5190dc9be52da01e916b7f2b5baedb8013e531f6874fc8e1b2f29c"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/model/episodebyseasonmodel.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "def00e4e6b4015a26ba2f2e041935f467b4bb75a",
+      "main_blob": "df86a550b4046142082726fcc1f5ab748beca3e3",
+      "candidate_sha256": "b846cecee0ab2cef195e0e17d1d42a30fc5cd22b5c69a23476c2f5cf001afc17"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/model/episodebyshortsmodel.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "2791be6e4219c3138384bbd4027c242cc36ff02c",
+      "main_blob": "1e0bc2b869ff13937122d7fedd6934bd12fcbea7",
+      "candidate_sha256": "32ed55a0840cf3620711f3d903039054774f180879bd96c6194e3252d40d67c8"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/model/player_model.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "9c9ef9ff8c635a3be27c4d6b4e05a91d2efb50c2",
+      "main_blob": "bc4ce0164a8a0170a6caa81212b45e5a7df0c9ab",
+      "candidate_sha256": "e7d0ed5803aa271f6830c17701be07c4c6add46eee9ff48e40b65b7ed4e1dda4"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/detailstabs.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "1a7fbfea92939b4e22012debdaad339ee30340d8",
+      "main_blob": "febdd385fd07544f4a0ea84f8b5b5eb7f795dc98",
+      "candidate_sha256": "cfeb0860aa9ec072e153e114dc3a364627e1598fd5506c3f95624eb035731f25"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/home.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "cf5d7fe019ad181120f29e7fbb68827ad57fbdf8",
+      "main_blob": "51c141cd88e1892adc1d49d9a5dae3cae339e231",
+      "candidate_sha256": "918ffe160f658830744a8e055e4493b04e6d3f157a85d72defd3f05a2c927e2f"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/otpverify.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "91d9a2c9e6177cc71d0cd3a70d65c10e70adb4c8",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/profile.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "6a3dc9976ccf32355c413bf00ac4c359ba4d2719",
+      "main_blob": "50de8022a0fbe20b941b36928b4d8fe84a577b85",
+      "candidate_sha256": "bddcedf2ab8e3ef72372df20dcd24e86566586fcff5864ff0df3b8f72dfac3d4"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/searchcontent.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "ed58d7d2885f8c7186a0099625f569b8b4790e7b",
+      "main_blob": "9a3d8fc9b37decee8ac1c4e711ab926fcc0ee84f",
+      "candidate_sha256": "c41a1d3aabdd713b6fe3878737cdd27c60401b8841c355ca4c2a5c88f31fdd88"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/splash.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b16cfcad6e7b57e07c7cee53818b01ba51ca494f",
+      "main_blob": "b5cf771adbc296c46594c4d2e46442db0be667f8",
+      "candidate_sha256": "f35a66696f8f0ba09d7002ee42518075e0ed0aa15719c26651ac782950473fab"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/tvhome.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "6744ad0b544a7479ea549c9b1e79292f03787f8f",
+      "main_blob": "fc6d7d8914bfc7554756833fdb4f518ef3ed6dd7",
+      "candidate_sha256": "81864236980a511f11f35ce36342b2ebfd10e8ecbb29cc4dd6bbb381b8a2a6bf"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/tvmoviedetails.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "0a9903793c5b9b1f4dc0ddb3d8288a18ea0c2a28",
+      "main_blob": "c14b042495c834aa593ab0958ceb3d317f055402",
+      "candidate_sha256": "f88b44fff252277d2a91f2bcbb86dba11c5af7caa22236ca85089c1b361146cc"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/tvrentstore.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "a7c14b48022955f17833240ebdcd08a1bb6b8ddb",
+      "main_blob": "c7e464eae0d0d9adbfc63a257286d9c8bbc77175",
+      "candidate_sha256": "d2fe464ab70d697df2d487b02eead02e38afb91f238d7213f7789cc6575bdcb3"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/tvshorts.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "87317cfe86781844c93c8b531311da89f5f06abd",
+      "main_blob": "e9188e3ec63de99173f4161abccb15e903f4488a",
+      "candidate_sha256": "e8d9c99624528d38efe1fdcc338cc139b705a1152426a8758169812d92562d5e"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/tvshowdetails.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "cb7370619e179966e00ce715303ad8c11d25f927",
+      "main_blob": "de1c44b138647d8d216257eb2c6ca900676bde25",
+      "candidate_sha256": "580e614ed5083f05c99988e19ab3db2e5c40083043cb2a5150d79e26c0eaf44b"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/tvvideosbyid.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "c2f97c609633c1ce666afdb0648d1215592b9c2c",
+      "main_blob": "eb654e79f60a4aedc0951a425b3f6c481a0647f1",
+      "candidate_sha256": "63250218bd3c06acec6f1aa85917d989abfc5776159a7ae1141c1f84c8ee1037"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/pages/tvwatchlist.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e220b3b0daa7775e86b23f82fbb9abae25ff0159",
+      "main_blob": "382b27f10037e10a9d0ac191a5b1d574ddc14c52",
+      "candidate_sha256": "a39f0296f534e1b78e632dda37acfbc968c7d0422f4bb0c8d241a6a057078c12"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/players/player_video.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "eff549ab1ffbc21c1429cda0290f126e55274b24",
+      "main_blob": "d30dcfec7fafe04aff7cb8a56b67897da50ab797",
+      "candidate_sha256": "399dc71c833a6c81f692f8a782551ed61e141299e19145dc41d3ff371a4e0bf1"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/provider/sectiondataprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "7996902ec76e3a7997b8f662f55ab786827759ba",
+      "main_blob": "620820ecab81c48df560aa0bf43ed749b756d561",
+      "candidate_sha256": "4e9e08997e84c11a034fbd4934e9aa6675c17b419a8c4921fafec2fb533f6754"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/services/tv_presentation.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "9dd99dd932323044148283c622918202d422a968",
+      "main_blob": "66a31563afb70c6c1e4447134e625b0981932ce7",
+      "candidate_sha256": "99799698bd37ac654c663197794d3030fa4c79852c3db5a24f421e1d338752fe"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/shimmer/shimmerutils.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "ab9dd03d9d740df91f39979df94ea6a3b5ccdc3b",
+      "main_blob": "415305ff6651a90c45849e3c540a9a353054dd48",
+      "candidate_sha256": "2757c038ab00e6f05ee29e542812831c49c0f6c76d4e44783b9d2a0b48017d9d"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/shimmer/shimmerwidget.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "364d17207657e5407cdc085f014692ccddc0db29",
+      "main_blob": "768a86c0e6c7a95137bf4690af252aa0f47d926b",
+      "candidate_sha256": "89a9cabdd5980b10efd2fe9f9e0e306fb93ff57bf2f1087a5b87e176bed3c066"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/utils/constant.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "6bc6895c5c843a4a4df8aa37e200b4f80bcb85b4",
+      "main_blob": "21e70c95f77d3cfb4f9f5f94f8bb82e94ef76cbd",
+      "candidate_sha256": "256f89988cd995c3abaeaecfacb4a39bb4729fde302cd2cf5ced295c77c94458"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/utils/tv_anchor_scroll.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "64125ed9c81cf1471372375b13604f1987746b37",
+      "main_blob": "d1b430bf96a951a8bfd20d7f4c5a80faee48c780",
+      "candidate_sha256": "15aa1e6ed28c5ccd4c4068b615b2cdcab81c9f5b883f5885b70926a094cdc617"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/utils/tv_shelf_layout.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "909fa439981c6100b02b9a243b4efc199911af5e",
+      "main_blob": "660d1351ed3909fd471c044c388b7990edaf24da",
+      "candidate_sha256": "b0d24f087ac2a7e191dd0c8a0092d20e6364bb1a3f96630462f78a1d21cd43d3"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/webservice/apiservices.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "3db58da2649f7264005497b99b0820c9c6fd1b2d",
+      "main_blob": "4878ac197bf6830d3dbed5a5822fda60b8318fd7",
+      "candidate_sha256": "d4b524d5e3c6ed12e01035e57fa0042847445db461fd4db70354faf6860bcc16"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/connect_library_shelf.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "aca805b3641949117b07939ea73eccd852e095e6",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/connect_tv_pair_panel.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "40e2cb6c92b1e12652c46ae9286d41b70e5f9962",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/episodebyseason.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "70ddfd64a922d606221dc64eb7d9050eff8b07d2",
+      "main_blob": "9fff9304e4f62785ff13b84b0fe135edc345f58b",
+      "candidate_sha256": "dc21ed14e9ec828483d6ca54fcce9ef4811be0ba2849d25f618142189065ac86"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/landscapelist.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "23ee54f232eb5226f3b531356166660434f09b4d",
+      "main_blob": "64db5945638edefe87f2da54bee61e0c40b148c5",
+      "candidate_sha256": "d1617c1baf8db0d3e9546be6637bef739d486b97949a5d0b109935e1e65d2425"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/sidemenu.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "99d892901f6d66097ccf94dc10c163f129dd60d0",
+      "main_blob": "c09bf2de7a79cc407c2e475c9ae660d4d1277ac1",
+      "candidate_sha256": "e04a242b3c39c4505cece456309133a02d75fe69ab43d40ab27f2de686438dcd"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_action_button.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "2b9d73a723639a7d7b8e98de3c1710be45fe0521",
+      "main_blob": "a3a24020a888cc1acfda414667dde5cfd2ca30a2",
+      "candidate_sha256": "efc9faf696e54e10baf336c2972ffc78bf61fe8d89c74ecf41f7e3f677cc2b7c"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_cast_destination.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "462f4df2f2ffc0a4ae13797a2f87017c7ecc2978",
+      "main_blob": "82a758ad3f350a3a77995b6166c6add398bb5810",
+      "candidate_sha256": "8df977f6f6057ff211bb8d59bd594f2847e0e2d51c4ab78f6d6ba96c9a650293"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_content_badges.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "ab2fd79168d9c9d2554f7ebe4193cc8c3a5a56a9",
+      "main_blob": "5f462e0ce89ccf553e8a1d7003ea9b4771a9faf2",
+      "candidate_sha256": "9b736e965e81e5a91f4326ba0fe4ef6a0832e99fc1f426645971c5b6ecd9b887"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_description.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "70303555eb8eb787445962ba338a183a78877592",
+      "main_blob": "a71ef959d632247320d7d028a0135568fa4e7bd2",
+      "candidate_sha256": "cce1433f68d90e588f4bc3f32523114a229503f548a31a3446fb368edfb660c0"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_detail_scene.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "6a899a5539b1669fcf7d2757948c0025795fc44a",
+      "main_blob": "db86f3623b1ea92047274872606d3768240fe9fe",
+      "candidate_sha256": "e39437d79714994289791d1a54c24e80091c1cb754a4b08e6cbea0fe5ae34f0c"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_focus_tile.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "35d62e43f147f82b153e0127b66e5142b3ae2eff",
+      "main_blob": "6bf9f310c48411c989aed4445cc3f257dea8f956",
+      "candidate_sha256": "cdfbbb4386c062e881839dffb2690662d6d0448d8feebb583770b8f1c8229745"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_login_view.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "9d56b60d0e15bf852de723f3377fb7e11c96bc58",
+      "main_blob": "9659ba3c00ef2d89e027aac179354515b5af0b4c",
+      "candidate_sha256": "6fea7c9bffb155c2258a1c0058a03ea75bb5febfc16672a43b1e57e6fac1cec0"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/lib/widget/tv_remote_slider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "1bde3921d1040660161e5f0b707b12b9cab68947",
+      "main_blob": "a4e21ff8b86b91183c4e209b724641aa14c93ef6",
+      "candidate_sha256": "a8bc48f163bed02bfe29bb5f9249ee1f84703aa61f483d1927960fd4066afec3"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/connect_library_shelf_test.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "b4a78c85af26da83e8eaa47ba8303dd2b500b2a8",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_anchor_navigation_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "fb8dac4292a2cd9222ad1cd2d42ab798f816c70d",
+      "main_blob": "3c7c63d86f4cd6157dcea70f02a6801e7efc9d50",
+      "candidate_sha256": "797b732e26d8ce83fddd6fc3bdb05f835235abcfc2c985ec6eaf60fea682443c"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_cached_catalogue_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e3b094c5fdde672e14ba9426d534f5d57bdfe76a",
+      "main_blob": "c875322335aa6b0164f52f818112526aecd504c7",
+      "candidate_sha256": "c1e38b3a85b7c7fa5d15086aa7a5777385a5296b82613e2b3fed5b5d0029448a"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_cast_destination_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b1fc4e729d9980421279d739b4af664f11af944a",
+      "main_blob": "e36acbd27d51d6579b1e0f3c2e9ed00c7133b236",
+      "candidate_sha256": "1c9f5cb3590213752a03d3ec1a4cae5d655d0fda9d390999f0ea21a83f20264e"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_cinematic_capture_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "131aee78f655c55e837ef4e0d5b894285734da75",
+      "main_blob": "c50b06506b1872f91eb462f04877822e47a8e4cf",
+      "candidate_sha256": "c865e092688bf8d8817e9eccf9d9ae2d825a9582f223b7559bda05fe5ad99c12"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_json_screen_capture_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "a000ed7fbe4703bbf7e6d33b801b9713ba32da1a",
+      "main_blob": "374a59acb5becded365f6899860be2fce8c4a8dd",
+      "candidate_sha256": "f6ebaecab0bd0f4ef319e131f13b428c3a1587ed94c2b70c5bfa2aa1552ae834"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_presentation_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "9b7ba90c90ea5daf32eb309884a51f06a4e40a95",
+      "main_blob": "08bc507189818269a718520055d6fe68896125f4",
+      "candidate_sha256": "bd2f51a7e29c210f9d4055126a38c18dad0d22b90ffbf513839ad16adc147237"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_search_experience_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b475591283bb8b3cc536fe4fbf838689ca3edc26",
+      "main_blob": "7ad865f38e60e7be4017c15f81b46b9d3ef3da7e",
+      "candidate_sha256": "70d46fc90879fc80e8f156a33a2ce1d3fc73d1beb19e5705933a19d69453be89"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_settings_design_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e6ded1581a852b872c6b750be0a27bbb1dccc6bd",
+      "main_blob": "6da2f40cbe2e83c497554124940541196772e355",
+      "candidate_sha256": "1f15fc9f256d29eb8b8a73daddffb2efc33f2c645c4c5ba3b0f833a31058f688"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_ui_contract_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "bb39639b146a78df0c07c2aa5c06ac24c97b8ae8",
+      "main_blob": "3b975357be1307416770c8ca7ae8e89d1515d60b",
+      "candidate_sha256": "3fd7384a867388b0b8d8e13b4717d6085d6c453906691811c3581b7b37e32a45"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "enjogeleletv/test/tv_ux_repair_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b38aece69368d472065471644d0e4c447fa17b07",
+      "main_blob": "5b967df67547e17a2fe70935bc859c9e5b04907f",
+      "candidate_sha256": "9682f0360b2c22a85ad4b181d0fead3a83968a87921803b2012c10b967233889"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/android/app/src/main/AndroidManifest.xml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "b2e5d816d295ee0360be6e7ab62ffd2cf9e4ae42",
+      "main_blob": "bf878ee30ec3b98a9e4c919233d6964d589e2f0c",
+      "candidate_sha256": "68190363a363224bc9c609099e41bb1d01fb52c3557fbd79bad54bdda9443801"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/android/app/src/main/kotlin/com/enjogerere/app/ConnectDeviceKeys.kt",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "301254f77c90345bd5196b825b404bba5852e7ea",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/android/app/src/main/kotlin/com/enjogerere/app/ConnectNsd.kt",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "e682b1322918d2cd7877401583e4cdb4661c3bcf",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/android/app/src/main/kotlin/com/enjogerere/app/MainActivity.kt",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "26794f35b5bc70a59bec441acedda645cce579e2",
+      "main_blob": "82b783361a9934d71d02e38079eae10aef26bd16",
+      "candidate_sha256": "2e7fb2fc49e95c2efeda692699d078788f9a62b03b65ece357e153f3d9ee62c3"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/main.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "32f906c0981ec04781f53baaad13cb5120047039",
+      "main_blob": "b6aa425b28e6ff0f3999018eab92cfe2c02b3802",
+      "candidate_sha256": "f7cacb4e7776b4891f94af42edd40ad8dd42131168c1d3944edc116b57b41974"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/model/download_episode_filter.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "fc579e0bcf08c3c14384136212628d406b400568",
+      "main_blob": "fc579e0bcf08c3c14384136212628d406b400568",
+      "candidate_sha256": "310f3906090eb789314dcfc4ff0d9c6e824bfc0a03acab2c86ae95d818b83a86"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/model/loginregistermodel.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "8773f71f0a8790f89a36d88c37c3f5861f424a2c",
+      "main_blob": "3d01a7d3d2d6a1f4aeca1e973fb39301d608bc20",
+      "candidate_sha256": "da73a7900c527e4eeb75e0db3619542281617de9a7f9dad565ee5e81c7e77cf0"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/model/offline_artwork.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "e71d9e2b0cda7a836636129ce2a9615f2b4cc690",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/pages/connect_phone_pair_page.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "fe95664a88ed0a4978c6951af8d010a6787d6acf",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/pages/contentvideodetails.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "62d47b160c95f47c8a78c889dd37fc83f7fde00d",
+      "main_blob": "a33aaa12fb645fc679a5afbfa7509fd21557ac0d",
+      "candidate_sha256": "1f7833485eac2997c560a9e79b2538538c748866f3b22cf806237af40ae123c8"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/pages/mydownloads.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "4212f4b2c46944c6cbb9ea3b6d6d7c4404b7d230",
+      "main_blob": "6d25f8716a94fbc7ca834aacfc4a43bd5a16ba14",
+      "candidate_sha256": "d35773f473184e9e9250d42a0d0ab05f9d4562e22e4aaf3c5b2ce77f72320891"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/pages/myepisodedownloads.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "abc7ddafe8d8842b879d3d4c444d228a8c6669f0",
+      "main_blob": "c45038248e37478dacf9d7ad34bcdaf222f8188b",
+      "candidate_sha256": "d3cdccd02ec2ecd8695b124d80115e70699829a6589b9b02635a63e25433037e"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/pages/settings.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "ac2a590f5c9dde707130cc50afa1f8a755cc5cfc",
+      "main_blob": "fef8a39641c1f52ebabc4d6b027a9e98d0b3a211",
+      "candidate_sha256": "5a7bf7235eb8ebb3a9b02b54f655ac5c22dcf64f76b7ad0d1b6e28c72c852ad7"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/players/player_video.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "cab6de06335eb333669e3e310510af078d7b12d5",
+      "main_blob": "9529fdbd48a6766e26066fa2fa8f87f913ae5550",
+      "candidate_sha256": "7543c97edd5760ac3dac16e4da8eb6520ac348092656de8ab35be6c136fc3ae0"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/provider/generalprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "57d9e9217d41f4e633f181fbabc64d147281a1fa",
+      "main_blob": "9cd415fc832e420cffb831e72613c88ead8851a5",
+      "candidate_sha256": "6e1e661a77b597e36fee9e5f0b805ff218714e26a642799de9c3ddef223795ec"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/provider/reviewprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "dfbdd82ec6e19974f5e6b0d62cda40b55d86e1be",
+      "main_blob": "8065dfd78ae65464e6e99b8d0f07f306698c4706",
+      "candidate_sha256": "a5c38e8f6983e7caebdcca6f52fd79c6b2fe48932905eee645196288656fc4a0"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/provider/videodownloadprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "939dcafdee93b150daa9f9b220311f0cad8c0fd3",
+      "main_blob": "4e04a34e8db30f030f1ee13bd9004341f4157fb9",
+      "candidate_sha256": "529199e5f6ee8345a54b18f473c5bd9cd0f7b1280292c4bca52d60f3734c9c18"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/services/debug_api_environment.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "d0486975ad14d3934e056507ba4525327e77cb4f",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/services/offline_media_container.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "4c03217c25989b9c6459a3b46db5fef643f6693e",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/services/offline_media_key_vault.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "b0a96fe491708b03638fe77030dd37e0f2f737a2",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/services/offline_staging_cleanup.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "488661c085c890e92c6e63b42f09416658483f34",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/services/persistent_offline_downloads.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "00dbe0dc5bfc61c3969617811f9398f10d848b47",
+      "main_blob": "239213c24e81adc70331e9c7126ff41774b7eb1f",
+      "candidate_sha256": "6f0eb8a8d14322473a1d15bc037afb2b2b8d17ef5ee458f1d118e0fae23f7ecc"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/services/premium_download_worker_gate.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "dfd6b42d0b70596723a97e822d1e5351c3377593",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/utils/constant.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "f58eaeea7931130ed73ea69993ec5e855d8e888a",
+      "main_blob": "9059cdcc473fbdb1a5181e4bad9635f19a991309",
+      "candidate_sha256": "eaeb4b3e75457ff2b4b0c5b680a329a3e5a67fe8329d14d1e3591ccbd8c007dc"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/utils/hive_service.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "78ca4daf473522e846fb21e55d5dbf716a0b8fa7",
+      "main_blob": "e8f084f99ea0e41de836151834d5e9eadfb74d63",
+      "candidate_sha256": "75379142a38eb8c4f1d0be8861332addb996bd1305e52f78b159ab6a9b368600"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/utils/session_logout.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "5d8232de959ccf497442ef207e9c77c6daf94435",
+      "main_blob": "11dca49b747e906c4b92b63e2688a22149bc7574",
+      "candidate_sha256": "ea89f8f55ee1771843d18b7cc24ec8a601f71d03a9a4e34e73cfcc5567d71a31"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/utils/utils.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "71b11c41b7d3b1c66346db4bcbf705816345f8fe",
+      "main_blob": "70442635cf31af0a20e63e9e352241b42c050d55",
+      "candidate_sha256": "36faefef06ea4f31ad908d13611e4d283e7f126f45b3b94bd1e621d0f4fac20c"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/webservice/apiservices.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "551c831994b5ec6d6b882fe2fcb2a2d14054bcde",
+      "main_blob": "84d922dca29ae94b3f26a90caf25bef2d9e6f28c",
+      "candidate_sha256": "ff873ca94bdbaf832350e39741ccb4f730d407dce84d4fea25aa2026fc36935f"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/widget/episodebyseason.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "3f4032574dc076dd3389cf27379d76e87fc9c2ee",
+      "main_blob": "bde89bd58fb612029f1ba7045eb4e3cb15cfa3c6",
+      "candidate_sha256": "a910ea8e0461506554850b670e4063c4d596d61e53fadfbd45e6076018bf9fa6"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/lib/widget/premium_download_quality_picker.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "5a1a7da9338ea52fa70a5a8767b003a0c24115c0",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/pubspec.lock",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e67742482a7720bade7cf7183ca88ad290280847",
+      "main_blob": "e572a1a60ec293f96a761faaff1957884758ca53",
+      "candidate_sha256": "13fb0a44a9a9172ec2ea1a3f9839b7c852f4bd80927d56d6955dd5fb3a57d92c"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/pubspec.yaml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e158709c5b86ae8a2b83b944d7411a7432e554bd",
+      "main_blob": "f388f29ff188db36325deb144b565c13f8c5c121",
+      "candidate_sha256": "26355d78a5cd09db61b140acb8942f449e4cf75b5df12618fd8f2e8515122582"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/test/download_episode_filter_test.dart",
+      "decision": "RETAIN",
+      "reason": "Exact donor blob retained on main.",
+      "source_blob": "2a44a69aad6a5ebd0bcff78aeeeca84c0e2d44dd",
+      "main_blob": "2a44a69aad6a5ebd0bcff78aeeeca84c0e2d44dd",
+      "candidate_sha256": "fe7b97536a0ef16944100537e746509ee99e094522be99c56ef4a9ddf6801d1c"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/test/download_interruption_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "8351dd56fb35d5b6e65a550941e7eb927da3f872",
+      "main_blob": "95b79d6adfaedfd7d5c3dde0eec9a00eeec00d1c",
+      "candidate_sha256": "800d488c49c33bc69d552df96a0f89ea68f1f033ce7cfbad9a14d7c4df1681bd"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/test/offline_artwork_test.dart",
+      "decision": "EXCLUDE INCOMPATIBLE DONOR TEST",
+      "reason": "Test imports historical offline modules absent from approved main; do not reintroduce superseded key vault/container/staging stack. Retain current download interruption, recovery, entitlement and episode regression suites. Historical behavior is not independently certified.",
+      "source_blob": "a6986559dc4c08c1be5692736ef39a4b0661fac1",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/test/offline_media_container_test.dart",
+      "decision": "EXCLUDE INCOMPATIBLE DONOR TEST",
+      "reason": "Test imports historical offline modules absent from approved main; do not reintroduce superseded key vault/container/staging stack. Retain current download interruption, recovery, entitlement and episode regression suites. Historical behavior is not independently certified.",
+      "source_blob": "1de2378d85e7fb4df3cc2b933662a7f39e5efa65",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/test/offline_media_key_vault_test.dart",
+      "decision": "EXCLUDE INCOMPATIBLE DONOR TEST",
+      "reason": "Test imports historical offline modules absent from approved main; do not reintroduce superseded key vault/container/staging stack. Retain current download interruption, recovery, entitlement and episode regression suites. Historical behavior is not independently certified.",
+      "source_blob": "6dea2d07d9262b55091d19eb0fe598fa38729daf",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/test/offline_staging_cleanup_test.dart",
+      "decision": "EXCLUDE INCOMPATIBLE DONOR TEST",
+      "reason": "Test imports historical offline modules absent from approved main; do not reintroduce superseded key vault/container/staging stack. Retain current download interruption, recovery, entitlement and episode regression suites. Historical behavior is not independently certified.",
+      "source_blob": "591eaef5a104c6c0c07b02998a90ab869dfbffc2",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "flutter code 2/test/persistent_download_recovery_test.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e52df470949f3a14f1ab2558f37d152051af3723",
+      "main_blob": "9e014b996fe29ded5763c6591c8351e8fcc9d098",
+      "candidate_sha256": "acce14bc0d5e0297110dbc1001efb214007a92d90238c4df32e081405c34e184"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "packages/enjogerere_playback/lib/enjogerere_playback.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "587e6ccb1c0589fa029b8e5bc16b430fa20628c3",
+      "main_blob": "dd3fb4c12f09ff970e88c203caa924352d0e8efb",
+      "candidate_sha256": "bc41eb37c6813dc9bfa1235efea195354ccc0aa0aa5612ba034ad8b2ca1c28f9"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "packages/enjogerere_playback/lib/src/connect_access.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "c7e1b2c42c78ca7e19e8d2b99d67a36b65a91496",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "packages/enjogerere_playback/lib/src/connect_device_identity.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "eba9b6b3b08075a72342c6b9d6b1eafbe45af891",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "packages/enjogerere_playback/lib/src/connect_local_discovery.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "0aa3a468ea691bfcb2baee0b33ff06dca8ab02d9",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "packages/enjogerere_playback/lib/src/connect_pair_api.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "e64352c131897bfd48a9e403ffabba8743b02c07",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "packages/enjogerere_playback/pubspec.yaml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "c30f7e168b80387d3b8a1d38a6ac3e1d9d13c2bc",
+      "main_blob": "55b12f2ec0fd15309077b4562fffbd28b8b96ec2",
+      "candidate_sha256": "5c4f95466c05b4890ed8d68229c08156d0157e17a2a7e6b7bf3f7402ceda16f2"
+    },
+    {
+      "source": "PR #11",
+      "source_sha": "f237151873e04cb41c70dbced13d56ec9d00037b",
+      "path": "packages/enjogerere_playback/test/connect_access_test.dart",
+      "decision": "EXCLUDE",
+      "reason": "Experimental Connect pairing/local discovery/local phone-to-TV or dedicated Connect build/docs; preserve historical branch only.",
+      "source_blob": "5002fcbb26f15f17b34598d72dc67c1e6b7412c8",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": ".github/workflows/roman-physical-test-apks.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "2ec4936abca1fb2169c7c8aba9219827ddb9b4b3",
+      "main_blob": "29aa1312bc3b65436dca04ee62a78e451b152bc1",
+      "candidate_sha256": "ea1351e0f6e63d9194a5cf35ec410881a7c9864a0aa7980dd3623947b14a0b86"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "docs/quality/TV-AUTHENTIC-TITLE-PUBLICATION-GATE-20261117.md",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "c0bef9870ae92ccd3d090bf1eeb47763d22de8a6",
+      "main_blob": null,
+      "candidate_sha256": "0dec8b92207488f59386bb5c6caa933d32d7bc35c258a6b8f565d78a845261c5"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "docs/quality/TV-PHYSICAL-SURGICAL-BATCH-20261116.md",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "b73479281fb7dc8fc66bf162aa97436ec1e4216e",
+      "main_blob": null,
+      "candidate_sha256": "74d87fd07aa073e9055dbc176c7edf84fc1f1499498f335654e74158ab941eb4"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "docs/quality/TV-RELEASE-HOLD-FINAL-CHECKPOINT-20261117.md",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "424aad71791e87029f4623811b7be1318213e32d",
+      "main_blob": null,
+      "candidate_sha256": "612efe92974f292de40f5d2c57a0f3aae531032af54494500b5fe5744610e927"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "docs/tv-artwork/WEBP-TMDB-AGE-RAM-CONTRACT-20261116.md",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "d6595856e4f1eb4f0721a18bb9e10bf3e731188b",
+      "main_blob": null,
+      "candidate_sha256": "67507bf62afc1942e95dc2d622c3794cc7a7dcd93dc10d348033934ddf36631a"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/luna/player_gate.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "211ab4cc8a6f8b3d177538011b7c20da15d93c5f",
+      "main_blob": "d0d7840177246f488d4c75c4d0ae508264b03b80",
+      "candidate_sha256": "15eb5989a4d944f1a1fc3b6cf5c53c52ab89f8bac93c67605191fc8ab1050347"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/main.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "8167f9fa24a225cacc82bbb7a3fde741a06df3f4",
+      "main_blob": "936b64c3dc86dee65d03e22090c414782fc7b0e8",
+      "candidate_sha256": "e0d4af759a5190dc9be52da01e916b7f2b5baedb8013e531f6874fc8e1b2f29c"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/content_title_identity.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "d760ed687ee98387e106fa95a41e00886e0910e7",
+      "main_blob": null,
+      "candidate_sha256": "89bbebd72040493f6bf15e96e9b5a93b5b7f82279ec2cd4555f14fd3c82f04f3"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/contentdetailmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "724b99400316f5a2e94ffdc1acaaa46aa7d30e50",
+      "main_blob": "93d7d21fef5be1a43c07bf8e2a6ac4f44aa7b54c",
+      "candidate_sha256": "6b55189a8118848fb08c87d5507d47393b9140dd6bc071916f2cd7973fec369f"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/player_model.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "cc87cf8a12a31518e37888b331a80465678790e6",
+      "main_blob": "bc4ce0164a8a0170a6caa81212b45e5a7df0c9ab",
+      "candidate_sha256": "e7d0ed5803aa271f6830c17701be07c4c6add46eee9ff48e40b65b7ed4e1dda4"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/poster_presentation.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "64d4433ad3b8b2a973f6459610e3361044dd861b",
+      "main_blob": "a6eb1feab9adca8c4562cd226a872521ada489f3",
+      "candidate_sha256": "280c0ff352074d0bca709aaa81155091738222148ed1d374a01bb0f41071025d"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/searchmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "dc0e2489751cc441db2e248191b10b254630e0f5",
+      "main_blob": "720c05540725dfa60e8ad711164cb8c890b1f2cb",
+      "candidate_sha256": "cc982f52cb0d6b044ae12ec1c1e1a8c74a9803a5313f2e35033721ef9a1f3b8c"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/sectionbannermodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "9a4397ea4f2b92e85aa627773aed57cbf8e5b744",
+      "main_blob": "4533ca3a42493c9914c05d0d02299f6b3bc5d60e",
+      "candidate_sha256": "f969a613885cf92887c20a1dfcf55dd0ddebcf9e12bcc8cdac4e7ceccca17a85"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/sectionlistmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "0606b13b39089e6afcd3b860a75972c728f604d2",
+      "main_blob": "f52aa84350e270377a8123b80751b69c83cce32a",
+      "candidate_sha256": "41c3acbe1c72898a13e696db1e7990a12d9f13189f8115f3cbe12ac530c0a342"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/model/tv_tile_metadata.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "65830238de4babf83d4f458a598570873b32168c",
+      "main_blob": "2d92babf0e613ffd123b28c5ff97179517bb7158",
+      "candidate_sha256": "1c421446a588bc2c1f67509b64dfaa9512af0df9b7a5675ce647beb66a62ff20"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/detailstabs.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "c006b4c4e42cce67d7249e641e36e457fb5c2ee6",
+      "main_blob": "febdd385fd07544f4a0ea84f8b5b5eb7f795dc98",
+      "candidate_sha256": "cfeb0860aa9ec072e153e114dc3a364627e1598fd5506c3f95624eb035731f25"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/home.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "27ee2cc3e0f0d5aa073b985d4066d633c137d05f",
+      "main_blob": "51c141cd88e1892adc1d49d9a5dae3cae339e231",
+      "candidate_sha256": "918ffe160f658830744a8e055e4493b04e6d3f157a85d72defd3f05a2c927e2f"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/searchcontent.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "0085fe66e127c2b8dfed3e842953e5f726613002",
+      "main_blob": "9a3d8fc9b37decee8ac1c4e711ab926fcc0ee84f",
+      "candidate_sha256": "c41a1d3aabdd713b6fe3878737cdd27c60401b8841c355ca4c2a5c88f31fdd88"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/settings.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "74c8e2bd67f4802122247ef6be14669642ba6b94",
+      "main_blob": "bc0d344105df40ce11d5c4fa14ddf3f869f495c2",
+      "candidate_sha256": "85f849e96e4518d6e80bf2722ceb54a6865f528e5d9e0c0f1036142b90333c4d"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/tv_account_access.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "736053e7ee80152825faa2142406940357fbd04b",
+      "main_blob": "3087ce38664cbd7165d2530ef979f62ff3bc12f6",
+      "candidate_sha256": "19e1f3fee250f1910c12cef98cbdfef1644907bee45bbf4d5fc7028dd4deca72"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/tvhome.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "4406cf95e18d7b4defacad7c5c7d9de317bdb0cb",
+      "main_blob": "fc6d7d8914bfc7554756833fdb4f518ef3ed6dd7",
+      "candidate_sha256": "81864236980a511f11f35ce36342b2ebfd10e8ecbb29cc4dd6bbb381b8a2a6bf"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/tvmoviedetails.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "e081095c836873b5d99ce2bc1419c59fe259e77a",
+      "main_blob": "c14b042495c834aa593ab0958ceb3d317f055402",
+      "candidate_sha256": "f88b44fff252277d2a91f2bcbb86dba11c5af7caa22236ca85089c1b361146cc"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/tvshowdetails.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "81006788d5085a0c39cf0859d710ca67714dfe0b",
+      "main_blob": "de1c44b138647d8d216257eb2c6ca900676bde25",
+      "candidate_sha256": "580e614ed5083f05c99988e19ab3db2e5c40083043cb2a5150d79e26c0eaf44b"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/pages/tvwatchlist.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "1c7d8d3ebbd024baf6cac9ca4a913ff300891975",
+      "main_blob": "382b27f10037e10a9d0ac191a5b1d574ddc14c52",
+      "candidate_sha256": "a39f0296f534e1b78e632dda37acfbc968c7d0422f4bb0c8d241a6a057078c12"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/players/player_video.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "0379398d4d790deaf15c4fcd47e7e02dfa853e60",
+      "main_blob": "d30dcfec7fafe04aff7cb8a56b67897da50ab797",
+      "candidate_sha256": "399dc71c833a6c81f692f8a782551ed61e141299e19145dc41d3ff371a4e0bf1"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/provider/watchlistprovider.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "297b2feff84ee9e513636002f9632086bf194dc6",
+      "main_blob": "fd4e5eb3d2930ee4d3e8641d1fe5250e6e0935a5",
+      "candidate_sha256": "02d7fd3c5efad0495aa5ceff3ee3e9dfb5968340ac0fb46589ba2fa0ba550166"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/utils/tv_shelf_layout.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "62337f658cb19a0b064d7972f42059d55cb6614e",
+      "main_blob": "660d1351ed3909fd471c044c388b7990edaf24da",
+      "candidate_sha256": "b0d24f087ac2a7e191dd0c8a0092d20e6364bb1a3f96630462f78a1d21cd43d3"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/utils/utils.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "c1f2036e4b410f3241119aee44aed27173ef455f",
+      "main_blob": "fb067442f36645707cb456a211196666738cfad4",
+      "candidate_sha256": "171d55c0cf67b971f844316ee399f7315b54e873c03a42c17d4cdfa59ea62feb"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/episodebyseason.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "9d353cc5f74c3cae4eb3dead62aa608d51ff4e9f",
+      "main_blob": "9fff9304e4f62785ff13b84b0fe135edc345f58b",
+      "candidate_sha256": "dc21ed14e9ec828483d6ca54fcce9ef4811be0ba2849d25f618142189065ac86"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/landscapelist.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "b5c78d04ac37ed5b6651e2883c657e0a51bf74bc",
+      "main_blob": "64db5945638edefe87f2da54bee61e0c40b148c5",
+      "candidate_sha256": "d1617c1baf8db0d3e9546be6637bef739d486b97949a5d0b109935e1e65d2425"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/mynetworkimg.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "52f1a50a66784ab40e78690ac2952dc85d5062c5",
+      "main_blob": "5699b4ff44a5e33845dbd122213be262c13e17df",
+      "candidate_sha256": "a4e38d66d1186db6de44d7ab2a36a6bd37baca9a9e0104647b9920271aa0ead3"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/sidemenu.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "cf58fde8c5fb3e3227e4b08e1f037d20fab23a61",
+      "main_blob": "c09bf2de7a79cc407c2e475c9ae660d4d1277ac1",
+      "candidate_sha256": "e04a242b3c39c4505cece456309133a02d75fe69ab43d40ab27f2de686438dcd"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_action_button.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "17d43623e060191439c2b37da90a42d3f5dcd770",
+      "main_blob": "a3a24020a888cc1acfda414667dde5cfd2ca30a2",
+      "candidate_sha256": "efc9faf696e54e10baf336c2972ffc78bf61fe8d89c74ecf41f7e3f677cc2b7c"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_card_tag.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "19c7de30af14b32bd4e0cdda52b12d3a00dbbccc",
+      "main_blob": "02d73ea35e6e873b5a688fd86dad4a030fece531",
+      "candidate_sha256": "492d983658ac00ae2bef03bc8d2f1e7734659d71e3807f682947946a8c7c17e6"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_cast_destination.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "b3749e6cb8357e6512b20e9fb160536da4779038",
+      "main_blob": "82a758ad3f350a3a77995b6166c6add398bb5810",
+      "candidate_sha256": "8df977f6f6057ff211bb8d59bd594f2847e0e2d51c4ab78f6d6ba96c9a650293"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_cast_portrait.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "360d695e3aca3887d28dca32ebafc5d79b9d0e2c",
+      "main_blob": null,
+      "candidate_sha256": "1706719e24049ede31aa7d6c70e63d0af46949f58bc76c5d5d8dcfb509d40388"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_catalogue_grid.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "7358a7f8943ae065dccdb1aaeb9b8412157da5c0",
+      "main_blob": "7b27013ad35a0b4e4052b111d5a24d9068db8857",
+      "candidate_sha256": "bb0c8c78099526981b0909df1b7f5468844e928b05865af55c2845d2368932e1"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_content_badges.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "5a849514ecf760e0d45b286592870d52d9699ac1",
+      "main_blob": "5f462e0ce89ccf553e8a1d7003ea9b4771a9faf2",
+      "candidate_sha256": "9b736e965e81e5a91f4326ba0fe4ef6a0832e99fc1f426645971c5b6ecd9b887"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_detail_scene.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "5e2c29030cd907c4808e7fe764a42316419cb073",
+      "main_blob": "db86f3623b1ea92047274872606d3768240fe9fe",
+      "candidate_sha256": "e39437d79714994289791d1a54c24e80091c1cb754a4b08e6cbea0fe5ae34f0c"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_details_cast.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "6445244cef105cb3513aa3e53d07b2ea72e298d4",
+      "main_blob": null,
+      "candidate_sha256": "f8b80435d5e9a5f121f55f228b6daca11a7e9ac064a4ba423a7ab1999fbbe8f7"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_focus_hero.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "6d307898a06235c4f5f27777f5d85c55ce6bc6f4",
+      "main_blob": "c614e9e554268f4485980ab368fad9d587f9245c",
+      "candidate_sha256": "4ddb3fbc5d77ddb0eafee98fc3b830814800cf6b36f87a03e0bbb6ddc97396f9"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_focus_highlight.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "e3d157eb7f631062dcadff1036f11749756548a3",
+      "main_blob": "a2531f3a5415257b9abb7c9300413dbc06425e33",
+      "candidate_sha256": "75e06a8dc9d3dd46baeb284379f7139b602efbcc204772c1cef1a6d1d296fabc"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_focus_tile.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "c6f6ce4360ebaae003ea0b593c6bd829b2366cfc",
+      "main_blob": "6bf9f310c48411c989aed4445cc3f257dea8f956",
+      "candidate_sha256": "cdfbbb4386c062e881839dffb2690662d6d0448d8feebb583770b8f1c8229745"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_hero_backdrop.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "29956b2f824889e6a7f113e0ed4fbb050996af8f",
+      "main_blob": "7455de6234541e54666834fb96af25219210407e",
+      "candidate_sha256": "a5f0015129e84d1019a0c834d3c52a5384890ce63423b3c25400bc98bc0bf6f0"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_home_access.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "d7f2641216f132854d6eee1ddef8bd1616db77da",
+      "main_blob": "1f53a46940dce0549ebe635c981102b8037324d9",
+      "candidate_sha256": "71f47ee7d2749806674b25f4e07bb95cdfecbd8f81d51e1763e15c06ecd33c59"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_pause_details.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "2958f76318b391967caa421e5b7e6265de7e8ba1",
+      "main_blob": "88e0778b3a3fbf0b673c57e4b1421a4202ae5c21",
+      "candidate_sha256": "914b020bdebdd85241a5d45e58e44d268c6faee972c0a6515e8077f5fe90c39a"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_poster_title_artwork.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "0805f79a07a068049db0ca1c7c4112d0952d8558",
+      "main_blob": "528ef2fd9fc64d8e6cdd283087b6ac7aa34c17d1",
+      "candidate_sha256": "9bc060d21e1bb03604502770e2c100deda2adb2f45685f95d9366201add895d9"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/lib/widget/tv_title_artwork.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "ae844bbabf835915a1be4b4f866b2baf0caf9652",
+      "main_blob": "496bb1dc6b99239ba2d6414b77c1b1535d0fca7e",
+      "candidate_sha256": "1904e4b4f527be29bcafdd63d5ebedc266d20738e4c90f03314ccfaf2e9225a6"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/content_title_identity_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "dab73ed7b6f4eae0ed7bbaaddf49914c80d9df62",
+      "main_blob": null,
+      "candidate_sha256": "3afa29d4bcd9a05e51a8a8b982a5e39b361ef5c6f7db088d7c891323f89f65de"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/search_focus_regions_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "cb1b1332f1971b2df5877fd94d8360c4709dfec2",
+      "main_blob": "765dc40cfd3bce47b53e7f1a47850d2dd88038bb",
+      "candidate_sha256": "c7b9df43da2057b53822a385658ce44adc88e4a0b274b97acab9060d84e02740"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_age_tmdb_webp_contract_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "a18791edfdb2d667965d6a7da90181ee30fa3deb",
+      "main_blob": null,
+      "candidate_sha256": "f0fa9cf97a9df67e8b630f2fbf9c8b60c1c4ae27d95ee7d8c3aa961769ff353d"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_artwork_only_catalogue_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "930c22ab4b84d6de30229e92785a8b0ef0672b72",
+      "main_blob": null,
+      "candidate_sha256": "3efe6a355d5e7acabe7a0ee1784f724e863482290d2c4dfa4c7da79f3514b883"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_cast_destination_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "b18c7934d35b3fe368b8e272bb620421c39f58c1",
+      "main_blob": "e36acbd27d51d6579b1e0f3c2e9ed00c7133b236",
+      "candidate_sha256": "1c9f5cb3590213752a03d3ec1a4cae5d655d0fda9d390999f0ea21a83f20264e"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_cinematic_capture_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "84496e8a3e50bd5af6ef2c110b841730e16d8b60",
+      "main_blob": "c50b06506b1872f91eb462f04877822e47a8e4cf",
+      "candidate_sha256": "c865e092688bf8d8817e9eccf9d9ae2d825a9582f223b7559bda05fe5ad99c12"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_controls_design_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "79de01033e0dfa30b3e63356a9a64446dd025839",
+      "main_blob": "88cc3597295ed303a3c14c89c8daedbde28a6eed",
+      "candidate_sha256": "1693b879b1752c1f9e428f6347d96cb0b80d03f8aa9fffc5eaf8812194edc5c0"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_final_physical_findings_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "55ab862c01858419426fff85d80170fef6f3eede",
+      "main_blob": null,
+      "candidate_sha256": "4c12a4746b8151771566d356e4595490e5cf76f325adf8d9ab3311d0fa1c31e3"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_json_screen_capture_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "42b034e39e408fafb02319517ff587bf0b3b297f",
+      "main_blob": "374a59acb5becded365f6899860be2fce8c4a8dd",
+      "candidate_sha256": "f6ebaecab0bd0f4ef319e131f13b428c3a1587ed94c2b70c5bfa2aa1552ae834"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_pause_details_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "dd9722168f20dd5edc74e9087d369b64779970dc",
+      "main_blob": "44ac89eb8863279f0bffae5928127f50b538172d",
+      "candidate_sha256": "512dd37a4c899a87da2c25f6c4615935db6a23069f0f6c42498e50a2e8ae784d"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_search_experience_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "9bc57a34e63d137eb7724ed0e4e7c15b918c14e7",
+      "main_blob": "7ad865f38e60e7be4017c15f81b46b9d3ef3da7e",
+      "candidate_sha256": "70d46fc90879fc80e8f156a33a2ce1d3fc73d1beb19e5705933a19d69453be89"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_settings_design_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "b12a9f6c99ba2b85737cb00f1027438892174f29",
+      "main_blob": "6da2f40cbe2e83c497554124940541196772e355",
+      "candidate_sha256": "1f15fc9f256d29eb8b8a73daddffb2efc33f2c645c4c5ba3b0f833a31058f688"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_title_artwork_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "72d3d43c4ceaf200e0a9ed36072448971490b7f3",
+      "main_blob": "804a7d1fd24fcadea37389c2bc34d3e56ae05934",
+      "candidate_sha256": "fe5eabe00bdb01d055a5b56e9284500a3e0346eb7a505a566374c6508231a77f"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "enjogeleletv/test/tv_ui_contract_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "79ae0b2e76ab69f23fbc990444918a929b792600",
+      "main_blob": "3b975357be1307416770c8ca7ae8e89d1515d60b",
+      "candidate_sha256": "3fd7384a867388b0b8d8e13b4717d6085d6c453906691811c3581b7b37e32a45"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/content_title_identity.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "d760ed687ee98387e106fa95a41e00886e0910e7",
+      "main_blob": null,
+      "candidate_sha256": "89bbebd72040493f6bf15e96e9b5a93b5b7f82279ec2cd4555f14fd3c82f04f3"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/contentbyidmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "aecbfadb5b4f3201e140c5a633a63c3d6fd41c6a",
+      "main_blob": "7c9d896c9d81ba05e1cd3c519c99587884917abf",
+      "candidate_sha256": "ee34079b7575dfee3b003690e26499b44a6dc0a64a47a95ca22639fe0fbe061a"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/contentdetailmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "276cdcf291b54dbf349e8b0d7c744aa4b78cb17d",
+      "main_blob": "bbd96d5e69b09f2211a4fc316d00fb6f8c90cacf",
+      "candidate_sha256": "7252e2426f0684f63af795cd57ee272373d4444882029a3f4527d27dec8e5f9e"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/playermodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "08b2e664ef5a032cdae302aebc020a0bcb5057e8",
+      "main_blob": "ac0d72226051327f94e0019a1ddd848d695afcbb",
+      "candidate_sha256": "1afec75ab1f73700bdf6e19f2795509b03a4a6e3e1bebb4cc1c072bc718c805b"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/searchmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "67ac167e89fcc083fcecdeceaf644b3ea0025652",
+      "main_blob": "837256f9a584d450f0bca46eb7b89d596a5eeb30",
+      "candidate_sha256": "164055b3f2eab119e679b0cee49bb05277274b4a09ec9f45b943e063bb6f16ac"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/sectionbannermodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "db9fe28dff8e3663592f8884866e4ac36b3de20a",
+      "main_blob": "3211239da0f64990bc46da7a2f387f1ec63965a7",
+      "candidate_sha256": "d1ceb07a9599b9e321b0b534487535366ecd5b4c5d03c7a72f77683468c80e75"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/sectionlistmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "cf070c9370eacea7a0001a86d1eed09f1f655d81",
+      "main_blob": "21946c333ec83031caf0f8f0438028330ea2555b",
+      "candidate_sha256": "a1618e412593777f8a692f3da4288d592a6c1be7b7a14e076668b3ea90bbebd9"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/model/watchlistmodel.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "82eae1ea11b2a413161108146d396f0c66f1c4bf",
+      "main_blob": "89ff2fcc8cf496e163b3d246096c0d0bd778b9fe",
+      "candidate_sha256": "f70b89c18b072771d4669aa6bab6e9c5ccbd513250ef96cfa445c7bbfee014b0"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/pages/contentbyid.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "60261a9f5924dc463ece01623c4051331c344cfc",
+      "main_blob": "802c85d8203081eeaf131633a8d9066746d58522",
+      "candidate_sha256": "e2e2c37b51b40eb9665b372a358ba027b2f961541596327271e5aac41dd50756"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/pages/contentshowdetails.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "1e1f4b6511d62e764a12ec757fe61ee18d5af4a1",
+      "main_blob": "c719c411d05bb5fa8a6c359b5d34197378711140",
+      "candidate_sha256": "171b83fc9d4130871da1fa6c9cf7734058b116e4728981e206708fc0f611ec89"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/pages/contentvideodetails.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "dcf375a74bd8b63584246ea7b5193ad010a85bef",
+      "main_blob": "a33aaa12fb645fc679a5afbfa7509fd21557ac0d",
+      "candidate_sha256": "1f7833485eac2997c560a9e79b2538538c748866f3b22cf806237af40ae123c8"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/pages/find.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "b189480a1dc92edea2f3db6067cab6320fb2e05c",
+      "main_blob": "5443d273fa85d1a0c73999fa9cf7769400100d64",
+      "candidate_sha256": "e5c89860fcc901832acb376752e1dc24188908337c3373e077aada299ab2c2e0"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/pages/home.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "209351a8c08681e4a6558eb847ecbdfbb5e098cd",
+      "main_blob": "ca59b9d308f48b77809fcf42b799041f27a4a189",
+      "candidate_sha256": "0cf3cead9f36e28016cf5484474930551d869a291aead0e322330e94b5f20f0c"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/pages/myspace.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "92da03dec8a55a6b6129a559e09a4ab4afbaba8f",
+      "main_blob": "8e8f05947f126cf1c55643f37c81f1e4a6ab5dc3",
+      "candidate_sha256": "ab8743ee634b1c26147639408e8349423bf441e0cbf2b89a682d99ba47e81759"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/pages/mywatchlist.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "49989c203dd64e1a01f1e506bdb624e26fe71e61",
+      "main_blob": "d175749dcf84f76e7218d07b17aa229810093a41",
+      "candidate_sha256": "7e3386bfd4c8319bd1fc76337292f6434a0fbbc5f98de4d4604d24424214e852"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/players/player_video.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "00360efa522968eeaac854e613ebb0d06599d5de",
+      "main_blob": "9529fdbd48a6766e26066fa2fa8f87f913ae5550",
+      "candidate_sha256": "7543c97edd5760ac3dac16e4da8eb6520ac348092656de8ab35be6c136fc3ae0"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/widget/content_section_widget.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "0698502cffba5b6ecd34b54154cbd57c90a2939a",
+      "main_blob": "008a1c2c73559e93cd3323a9817fd5acf1f5857c",
+      "candidate_sha256": "76cf07385548e6e7912613a6bb45c0efbc8b56cc59990f7343223ecbc37e889a"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/lib/widget/phone_poster_badge.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "26d9025ad1ed26ad8496ba6d42fc95e58ad92ebd",
+      "main_blob": "da08c2ff4cfc246912dbd61bcab090d5501f2f8b",
+      "candidate_sha256": "23082f1ca3cd3931c31f075768e75e72e15e1f99b9d5c294eee1f1d6a16ab31d"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "flutter code 2/test/content_title_identity_test.dart",
+      "decision": "INCLUDE",
+      "reason": "Exact approved source blob; client/test/document delta only.",
+      "source_blob": "68820f5dddd2a01908cffe686edc93a5c00c2a43",
+      "main_blob": null,
+      "candidate_sha256": "66ba3463a24a7ff842e00830bdfd5fcc9cf1360996e6a10eaae1118e2ffb9dc4"
+    },
+    {
+      "source": "TV latest: fix/tv-home-ott-20261112",
+      "source_sha": "8c2800821bf141d8f5227c4b9a67cb8e8529e4a6",
+      "path": "tools/tv/backend-designed-artwork/app/Services/TvDesignedTitleArtwork.php",
+      "decision": "EXCLUDE DONOR",
+      "reason": "Preserve main server reference byte for byte; Roman live implementation is outside this client release and is untouched.",
+      "source_blob": "ef629c1d5b4a8039231ae85d48d0e3ca6d4b828e",
+      "main_blob": "4ed1636f44210d5e55d6154ed5d7a7cc232f101e",
+      "candidate_sha256": "979a7cb4d5e4be34e2863e7c79fa1148cb9f9831bf29159867c6b66fdcbff242"
+    },
+    {
+      "source": "TV preview: feature/ui-tv-complete-20261111",
+      "source_sha": "9984c56eded6751c7025b4e5fa89a811b5916134",
+      "path": ".github/feature-lock.json",
+      "decision": "REPLACE CONTRACT",
+      "reason": "Use owner-authorized RC contract pinned to current main, never an old feature manifest.",
+      "source_blob": "3bf851d726257cebfe3d628520fea92f2b9ffc48",
+      "main_blob": "c9b1df34ba9597e5af4098fab4707d8e90ae7f53",
+      "candidate_sha256": "cb5a4c6b5bb7a7c68e49bbab6f31742e78856c60dd34d27ffae58f83840b0bb2"
+    },
+    {
+      "source": "TV preview: feature/ui-tv-complete-20261111",
+      "source_sha": "9984c56eded6751c7025b4e5fa89a811b5916134",
+      "path": ".github/workflows/tv-release-physical-apk.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "ecc74da9b60b9ecbf2dcd3dade954ed962aa1e0b",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV preview: feature/ui-tv-complete-20261111",
+      "source_sha": "9984c56eded6751c7025b4e5fa89a811b5916134",
+      "path": ".github/workflows/tv-search-preview.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "83f2b78ba62f425a4014cef6d56afd684249e6f0",
+      "main_blob": "f2689a823915c01fc83816777686c743c2c24521",
+      "candidate_sha256": "9a2cdbe88437366eea0a89d9d09f85a845e3c630a95400dee5ec91739be618b1"
+    },
+    {
+      "source": "TV preview: feature/ui-tv-complete-20261111",
+      "source_sha": "9984c56eded6751c7025b4e5fa89a811b5916134",
+      "path": "docs/feature-tree/2026-11-11-tv-profile-physical-build.json",
+      "decision": "EXCLUDE HISTORICAL RECORD",
+      "reason": "Current owner phone beta and RC evidence take precedence over historical proposed/untested status; never claim historical QA as current.",
+      "source_blob": "aadcb7add7f8624dea86abaabf3b2b2ad125eb2f",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV preview: feature/ui-tv-complete-20261111",
+      "source_sha": "9984c56eded6751c7025b4e5fa89a811b5916134",
+      "path": "tools/tv/prepare_release_preview.py",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "2a500f10afbcf0fe7f0c597bd78c496f84e57942",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": ".github/workflows/phone-roman-admin-test.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "46ea302f69dba94f4d62f8d4a2ded60c888037b4",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/af.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "0062bbfd4f3ddac91f0cf4049caf50aef72fd253",
+      "candidate_sha256": "113141ef78958955a737577dd85d02368d14b838315ce24525d1e3f97f2380da"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/ar.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "b81ff9f29c464595ca12fd2f6a9e6da3f9291382",
+      "candidate_sha256": "c16fb1187fe3e931ece72885cfe0232257016ecdffe0a12b1bc9095514558ccb"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/de.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "1c60841db0e447cf40950e4cb284475b9b5a166d",
+      "candidate_sha256": "59a6f0648b1240ee2f57fc5e1e88f5ac3dbfa6579b8053472d050e18001be001"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/es.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "ec3d85ae036681302cd322b4bc34eff8a300b436",
+      "candidate_sha256": "770ebd547cfe27174e0d5005ac0eb06e819ee57e018f8372f53b9b1b18c8fb3b"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/fr.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "ef0fba3b5a682cdff77e29973d8eff39d6b349eb",
+      "candidate_sha256": "48719e1327ef100d54947537a3f42721b3fb866d8535a9f241ec1e35ee0d324a"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/gu.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "83abf3ae463930e2d9aa12ef089bcffa06672fcc",
+      "candidate_sha256": "b1c3490052e27160ed83b5af90509d17b9bf960cb76e14c9ab1fed054ddb2e09"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/hi.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "0dedb0972b7912954ca05210c2954ff3c3babf89",
+      "candidate_sha256": "4ee77022e5ef6f767ba47d8d39fc3f2b5e982c3c4e295bfff88c75d243c537e7"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/id.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "2cbb6d9c734406d5e01e01c3e2d3538ee1dfe260",
+      "candidate_sha256": "5d25a68f41700108f396b994f9b64b206500748ead6eac1d11864881de73a6d6"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/nl.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "1d92edc2c0206275d92e9c84e7b283ef8d437040",
+      "candidate_sha256": "f2184f1fdb8ae3c68e734432f2f59b9ded406463765da81995fd3027d0e3d047"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/pt.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "a8883f310864714661db33c8c730f5597547d03b",
+      "candidate_sha256": "732efc5b51cc0cb6d04b61ca48252a5451d6ad9387caa677112200b4953032a7"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/sq.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "d0a24cfd7fc5a879be9bbef62a952ccc3d9ac403",
+      "candidate_sha256": "90e15430880a2f88db86fe60eff21cc29f0521f35dacef0e089b06f406bed586"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/tr.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "d4373d324d0495f2616cd6324f10c090844061fa",
+      "candidate_sha256": "c7a5b0dd28f0a83c33a4e91804d1044f93ad5c07eb70094e4e377a1101c6a329"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/assets/locales/vi.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "2425ba5798a7b06097ae0f7111b9a14908b2b010",
+      "candidate_sha256": "8f15246efcc5c0cf7f008188e63f4d4845554f46ffa6990c3a45cc8e198c6ecb"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/lib/main.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e49e0488ee2074468026d84a025d54ed9565350d",
+      "main_blob": "936b64c3dc86dee65d03e22090c414782fc7b0e8",
+      "candidate_sha256": "e0d4af759a5190dc9be52da01e916b7f2b5baedb8013e531f6874fc8e1b2f29c"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/lib/model/paymentoptionmodel.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "47e7881931e84873d8855774b8d579cf447727fe",
+      "main_blob": "734093b996fac7a5fd3d3d1ae5bdd79cb402d4fb",
+      "candidate_sha256": "9e4eeb50c8d916532ec44f041f02506c25af04b204c95d888c8041143806addd"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "enjogeleletv/pubspec.yaml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "44896870df2e17976636d331ffe4deede820adc9",
+      "main_blob": "47b7db3c5b7f5b449be5cd41031773088fb5e7de",
+      "candidate_sha256": "726ecd2d5be2e9c41a992e609739eb42780f71a886f4a6370b819f6ec85cb56d"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/android/app/src/main/AndroidManifest.xml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "d42cd472bff6a32ae2392d081f091a93942c5266",
+      "main_blob": "bf878ee30ec3b98a9e4c919233d6964d589e2f0c",
+      "candidate_sha256": "68190363a363224bc9c609099e41bb1d01fb52c3557fbd79bad54bdda9443801"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/af.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "4b6a99bcebb588e35b3eeef0d914f7b9b6cf3153",
+      "candidate_sha256": "9d877381ae96e4f9003b5a816b9d6ecc688a0c3a1eaf12956bbb55be26091930"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/ar.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "ac2bd6eb954608cd7bbbba4049770348e7163a4b",
+      "candidate_sha256": "e6e4c095b6438536e77613f820f09c2356e13cf3ac3c0b8a7cdb800cc0e5b874"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/de.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "1d5f48d2de13bc3fd23aef03725e63eb4703c8b1",
+      "candidate_sha256": "1e3a48d2bfb7f6a0d55b74e2ddbc77b1c45b9ba4c520c2e61f7515b627a52d2e"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/es.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "9ec06c5b7b0aee10bf560544fc91619e1ec3c54a",
+      "candidate_sha256": "93f52d54fb8767c4698bf829aecaf49b34cf99cbdfc518bf349992aa1e7ece87"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/fr.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "69ee8c4cbe8afce823ee729c133334bc11f310e7",
+      "candidate_sha256": "cc20135c849933dfd89a4665a280115c9fcfe43076284b43e29b4925d69f4fc8"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/gu.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "1e8dc5919873956d805f1398d2f6060f3cd0411b",
+      "candidate_sha256": "a61e64110016c2b233ef7a3494619ddcdf8dfbbda776c43e61424118c807d463"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/hi.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "fc134f5b198244a45e78f88f9893fe56151c1b98",
+      "candidate_sha256": "bad6ae4fe02fe8eca0ef92ff2dc61e677a0f190617b25d963e10100e8178fce8"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/id.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "ff4fb95c6ad20230ecbf8904fbe75088279572f9",
+      "candidate_sha256": "b4f10986bd40a2fdd8780a6a0f9b845c57e43d0cd4d78e7c20bc4f76001e357d"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/nl.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "b3e36a6a9185ec073ad1ae91fc0929efe5864cb0",
+      "candidate_sha256": "e196419b706478a249c180a2ed938ad61180aee6caa484882f6941d65c643a2d"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/pt.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "8edfb3ffca893c787e22cbd76d021cad428a72b0",
+      "candidate_sha256": "d1bd0bafa2c3af3b2238dc52cd1b6dc2f80b149fd97ad514ab385c2611900872"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/sq.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "f681a555fba0e28dc638b7a231602fa2d664426b",
+      "candidate_sha256": "d1174d26670c8247a5f1ab9530760beee6a531d881f5a9a0cf5fe412bc9ea3a3"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/tr.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "6801b30ead70eb85e7aa35b32af82dfd84e5e89b",
+      "candidate_sha256": "ffee923b3b5eb0f1fe6291b21ad51547322d50eac06ba21e7b201ce50f07175a"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/assets/locales/vi.json",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": null,
+      "main_blob": "5cfc0daa14ca89a8bbc581a41d51aa3e39f2449d",
+      "candidate_sha256": "92fc5c94917e40979bd1f25e20fe917af3aa25f0274789dad22ad8cddafabf86"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/main.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "830960e4c6a556643ffa78c81c9f1b8be85d656d",
+      "main_blob": "b6aa425b28e6ff0f3999018eab92cfe2c02b3802",
+      "candidate_sha256": "f7cacb4e7776b4891f94af42edd40ad8dd42131168c1d3944edc116b57b41974"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/model/paymentoptionmodel.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "9648062ba280af5d2e6f85d5601a6d2ab7570d2c",
+      "main_blob": "5434d1ace0f73eb6da4d54b88a6a55493386f59a",
+      "candidate_sha256": "5c8363972b9a409ce73a86add237a8e3b132326d7996c3b7a9c8a8970bae3582"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/bottombar.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "d2e560bfabf16a5637d29e9522fbb5f2f14ecc9f",
+      "main_blob": "e13e20acd09967f3e5b7cbadf9eb447fc902baca",
+      "candidate_sha256": "d96ac3648f2ca3fd47c384ee6b22b5e07e102b043e470cb06600a308cfa93a88"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/contentshowdetails.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "78aba62f54895d7d8e008bfcd0acc2d5a7fd2ace",
+      "main_blob": "c719c411d05bb5fa8a6c359b5d34197378711140",
+      "candidate_sha256": "171b83fc9d4130871da1fa6c9cf7734058b116e4728981e206708fc0f611ec89"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/contentvideodetails.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "f58327c01ac8d92339e9416ad044923b3052fd51",
+      "main_blob": "a33aaa12fb645fc679a5afbfa7509fd21557ac0d",
+      "candidate_sha256": "1f7833485eac2997c560a9e79b2538538c748866f3b22cf806237af40ae123c8"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/loginemailotp.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "78f234501ee5d871c10568e86e79ea1fb76ac206",
+      "main_blob": "5526ddddb9e9bf95fc407b3fafe28df38e76d460",
+      "candidate_sha256": "017a30bc3dda83c9c2a3155cad61f5d073dc6974a5e5388b9ab35c5768b6c5cb"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/loginsocial.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "3fe3bb7c2849cb2cdcb6fb1038a45fcd019e4d23",
+      "main_blob": "16611747439ae87d041b33d300fe681df76ea43e",
+      "candidate_sha256": "86c4829e649ace1b0897c346be235c64f8d2fcb4b8ac55c440b2aabd85b3056d"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/myepisodedownloads.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "36c2a7cce89f2f8c1256d35cfa331871c276ee79",
+      "main_blob": "c45038248e37478dacf9d7ad34bcdaf222f8188b",
+      "candidate_sha256": "d3cdccd02ec2ecd8695b124d80115e70699829a6589b9b02635a63e25433037e"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/otpverify.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "95cd2b8702b29c02199e1cb5269779f6d3f0e0f0",
+      "main_blob": "e27b61cb65395b9393b262324fc60c010b5425a5",
+      "candidate_sha256": "20b31a761af48348db0320a9465c80119ccb1c910b07e20d05d0ef81cb70a4e9"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/remotemaclogin.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "e2d122704315b8e92c5ce0893fd893577909fca3",
+      "main_blob": "554e03841d177eaf96807cb8b1f1821b551afd70",
+      "candidate_sha256": "bbecffc56e83904fe388d01d7960bc960f64eecc30dde5fa6bc22f80e2a7495e"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pages/settings.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "f081dc86b147463b7b7d9861cf9dec51a24b5a33",
+      "main_blob": "fef8a39641c1f52ebabc4d6b027a9e98d0b3a211",
+      "candidate_sha256": "5a7bf7235eb8ebb3a9b02b54f655ac5c22dcf64f76b7ad0d1b6e28c72c852ad7"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/provider/generalprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "f9843d0210d513e3aff5b98c1d756e412388c792",
+      "main_blob": "9cd415fc832e420cffb831e72613c88ead8851a5",
+      "candidate_sha256": "6e1e661a77b597e36fee9e5f0b805ff218714e26a642799de9c3ddef223795ec"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/provider/homeprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "0a5785239ec27feae7f9370422073f44dd40d93e",
+      "main_blob": "3e3a5283946fd2744c3dee3c02e13989910b8e15",
+      "candidate_sha256": "c77dc9de3132aa3f393cca426a922ef0006957b1080b4df2d7c5cac031ef5492"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/provider/sectiondataprovider.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "64928a7b8f999e18749259c604ab355b7f6d70c1",
+      "main_blob": "210c4e989e4125e055b220543e34fcf710c13e04",
+      "candidate_sha256": "cff8b4c08c815ca905bbf36713fd8f00d568ddf6eb0fd7988169ac26bb8423e2"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/pushservice/pushnotificationservice.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "f25927970e03b404ccc4a474154aa650178b2735",
+      "main_blob": "64405841806b9229dd7e754a36695e6af93f9414",
+      "candidate_sha256": "6eab0b15c142996b6d001ff258309b687a7f2519f360cf220ea4c1527a83294d"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/utils/adhelper.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "9f09e785daad2adb77e3a5782ff00fa4d805413f",
+      "main_blob": "e6725d870452985ed481fd99e596a456434ebbb2",
+      "candidate_sha256": "34923c71d5a4304dc421912d79b2c70ecdc03f707cdaf2f93b2a623518a4436e"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/utils/constant.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "7324322ca8753ee3a7fa85e5bba164ae1b5fe8af",
+      "main_blob": "9059cdcc473fbdb1a5181e4bad9635f19a991309",
+      "candidate_sha256": "eaeb4b3e75457ff2b4b0c5b680a329a3e5a67fe8329d14d1e3591ccbd8c007dc"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/utils/dev_backend.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "757ea9ec16174cb824cab24733c83694a62af429",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/utils/episode_identity.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "c066203c6e900a64605a833152ffc87f9a24efab",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/utils/session_logout.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "1aefbe30194920b0ffb74c52cf7336221ed433b3",
+      "main_blob": "11dca49b747e906c4b92b63e2688a22149bc7574",
+      "candidate_sha256": "ea89f8f55ee1771843d18b7cc24ec8a601f71d03a9a4e34e73cfcc5567d71a31"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/utils/utils.dart",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "823caf52d6b9afdc60d002bf2f0bdf3dbe2c516f",
+      "main_blob": "70442635cf31af0a20e63e9e352241b42c050d55",
+      "candidate_sha256": "36faefef06ea4f31ad908d13611e4d283e7f126f45b3b94bd1e621d0f4fac20c"
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/lib/widget/phone_title_artwork.dart",
+      "decision": "EXCLUDE SUPERSEDED MODULE",
+      "reason": "Historical runtime absent from frozen phone beta; importing it would replace the newer accepted architecture. No blanket branch merge.",
+      "source_blob": "336bd40455945b114d0d4416203071cc7f14fd7b",
+      "main_blob": null,
+      "candidate_sha256": null
+    },
+    {
+      "source": "TV/phone title artwork",
+      "source_sha": "5bad0f1a44314e3fb1156410b579da0a628238c5",
+      "path": "flutter code 2/pubspec.yaml",
+      "decision": "KEEP NEWER / SURGICAL OVERLAP",
+      "reason": "Preserve current main implementation with approved latest TV/part-identity delta where applicable; older whole-file donor would regress later fixes.",
+      "source_blob": "3644f556274d39ebbf1af8071328cc9e9ef83524",
+      "main_blob": "f388f29ff188db36325deb144b565c13f8c5c121",
+      "candidate_sha256": "26355d78a5cd09db61b140acb8942f449e4cf75b5df12618fd8f2e8515122582"
+    },
+    {
+      "source": "TV/phone physical workflow",
+      "source_sha": "21647efbef8f223721d060edde23dccbe4402fdf",
+      "path": ".github/workflows/roman-physical-test-apks.yml",
+      "decision": "KEEP MAIN / EXCLUDE DONOR",
+      "reason": "Avoid obsolete branch triggers, narrowed suites, environment switches or build-only history; dedicated complete RC CI covers both apps and native/shared checks.",
+      "source_blob": "60927a10159409f69664d51386409c782ea8fdd0",
+      "main_blob": "29aa1312bc3b65436dca04ee62a78e451b152bc1",
+      "candidate_sha256": "ea1351e0f6e63d9194a5cf35ec410881a7c9864a0aa7980dd3623947b14a0b86"
+    }
+  ],
+  "ci_evidence": "https://github.com/Tukei1/Improved_code/pull/30/checks"
+}

@@ -1,0 +1,29 @@
+{
+  "timestamp_eat": "2026-11-09T01:43:48.300+03:00",
+  "source_commit": "25180b5647872b69060bd4eae7eb02b5cd3503c7",
+  "target_branch": "main",
+  "reason": "Owner requests Classic consolidation, deferred switching, recommendation redesign and playback repair",
+  "modified_files": [
+    "flutter code 2/lib/utils/phone_layout.dart",
+    "flutter code 2/lib/pages/settings.dart",
+    "flutter code 2/lib/pages/myspace.dart",
+    "flutter code 2/lib/pages/find.dart",
+    "flutter code 2/lib/widget/content_section_widget.dart",
+    "flutter code 2/lib/widget/ai_section_widget.dart",
+    "flutter code 2/lib/provider/playerprovider.dart",
+    "flutter code 2/lib/model/playback_admission_message.dart",
+    "flutter code 2/lib/players/cannotwatch.dart",
+    "flutter code 2/test/phone_layout_test.dart",
+    "flutter code 2/test/playback_admission_test.dart",
+    ".github/feature-lock.json"
+  ],
+  "verification": {
+    "tests": "pending CI",
+    "physical_device": "not_run"
+  },
+  "known_gaps": [
+    "Staging entitlement fixture and admin presentation controls still require Contabo.",
+    "Recommendation UI changed; server ranking algorithm unchanged.",
+    "No APK/AAB built."
+  ]
+}

@@ -1,0 +1,111 @@
+name: Phone one-shot APK build (debug diagnostics + signed release)
+
+# One-shot build retry after removing the download test's unwanted app import cycle.
+# Triggered only by changes to this workflow, not app source edits.
+on:
+  push:
+    branches: [phone-download-interruption-fix-20261031]
+    paths:
+      - '.github/workflows/phone-one-shot-apk.yml'
+
+concurrency:
+  group: phone-one-shot-apk-20261031
+  cancel-in-progress: false
+
+jobs:
+  phone-apks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    defaults:
+      run:
+        working-directory: flutter code 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space for Flutter and Android NDK
+        run: |
+          df -h /
+          for tool_dir in /usr/share/dotnet /usr/local/share/powershell /opt/ghc; do
+            if [ -d "$tool_dir" ]; then sudo rm -rf -- "$tool_dir"; fi
+          done
+          docker image prune --all --force || true
+          df -h /
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter dependencies
+        run: flutter pub get
+      - name: Download entitlement and interrupted-progress tests
+        run: flutter test test/download_entitlement_test.dart test/download_interruption_test.dart
+      - name: Build LeakCanary diagnostic APK
+        run: flutter build apk --debug
+      - name: Record diagnostic source revision
+        run: |
+          output_dir='build/app/outputs/flutter-apk'
+          echo "$GITHUB_SHA" > "$output_dir/SOURCE_COMMIT.txt"
+          echo 'debugImplementation com.squareup.leakcanary:leakcanary-android:2.14' > "$output_dir/LEAKCANARY.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-debug-leakcanary-20261031
+          path: |
+            flutter code 2/build/app/outputs/flutter-apk/app-debug.apk
+            flutter code 2/build/app/outputs/flutter-apk/SOURCE_COMMIT.txt
+            flutter code 2/build/app/outputs/flutter-apk/LEAKCANARY.txt
+          retention-days: 14
+      - name: Check whether stable release signing secrets are available
+        id: signing
+        env:
+          PHONE_KEYSTORE_BASE64: ${{ secrets.PHONE_KEYSTORE_BASE64 }}
+          PHONE_KEYSTORE_PASSWORD: ${{ secrets.PHONE_KEYSTORE_PASSWORD }}
+          PHONE_KEY_ALIAS: ${{ secrets.PHONE_KEY_ALIAS }}
+          PHONE_KEY_PASSWORD: ${{ secrets.PHONE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$PHONE_KEYSTORE_BASE64" ] && [ -n "$PHONE_KEYSTORE_PASSWORD" ] && [ -n "$PHONE_KEY_ALIAS" ] && [ -n "$PHONE_KEY_PASSWORD" ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo '::warning::Signed release skipped: PHONE_KEYSTORE_BASE64 / PHONE_KEYSTORE_PASSWORD / PHONE_KEY_ALIAS / PHONE_KEY_PASSWORD secrets not all present.'
+          fi
+      - name: Load temporary signing inputs
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          PHONE_KEYSTORE_BASE64: ${{ secrets.PHONE_KEYSTORE_BASE64 }}
+          PHONE_KEYSTORE_PASSWORD: ${{ secrets.PHONE_KEYSTORE_PASSWORD }}
+          PHONE_KEY_ALIAS: ${{ secrets.PHONE_KEY_ALIAS }}
+          PHONE_KEY_PASSWORD: ${{ secrets.PHONE_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$PHONE_KEYSTORE_BASE64" | base64 --decode > android/app/phone-release.jks
+          test -s android/app/phone-release.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=%s\n' \
+            "$PHONE_KEYSTORE_PASSWORD" "$PHONE_KEY_PASSWORD" "$PHONE_KEY_ALIAS" \
+            'phone-release.jks' > android/key.properties
+          chmod 600 android/app/phone-release.jks android/key.properties
+      - name: Build release APK with stable signing key (no LeakCanary)
+        if: steps.signing.outputs.ready == 'true'
+        run: flutter build apk --release
+      - name: Record release certificate and checksum
+        if: steps.signing.outputs.ready == 'true'
+        run: |
+          output_dir='build/app/outputs/flutter-apk'
+          sha256sum "$output_dir/app-release.apk" > "$output_dir/APK_SHA256.txt"
+          apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          "$apksigner" verify --verbose --print-certs "$output_dir/app-release.apk" > "$output_dir/SIGNING_CERT.txt"
+      - uses: actions/upload-artifact@v4
+        if: steps.signing.outputs.ready == 'true'
+        with:
+          name: phone-signed-release-20261031
+          path: |
+            flutter code 2/build/app/outputs/flutter-apk/app-release.apk
+            flutter code 2/build/app/outputs/flutter-apk/APK_SHA256.txt
+            flutter code 2/build/app/outputs/flutter-apk/SOURCE_COMMIT.txt
+            flutter code 2/build/app/outputs/flutter-apk/SIGNING_CERT.txt
+          retention-days: 14
+      - name: Remove temporary release signing inputs
+        if: always()
+        run: |
+          if [ -f android/app/phone-release.jks ]; then shred -u android/app/phone-release.jks || true; fi
+          if [ -f android/key.properties ]; then shred -u android/key.properties || true; fi

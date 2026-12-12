@@ -1,0 +1,24 @@
+{
+  "timestamp_eat": "2026-11-09T08:52:36.329+03:00",
+  "feature_id": "ENJ-INFRA-004",
+  "reason": "Run one Roman profile build of the restored download candidate using the existing APK workflow",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "ea66b494ac1fee097b85d149cc407939362f155c",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    ".github/workflows/phone-signed-release-apk.yml",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-roman-restored-download-build.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Phone notification progress and Retry need device verification."
+  ]
+}

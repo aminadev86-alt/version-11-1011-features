@@ -1,0 +1,29 @@
+name: TV UI checks
+on:
+  push:
+    branches: [tv-ui-stability-20261018]
+  pull_request:
+    paths:
+      - 'enjogeleletv/**'
+      - '.github/workflows/tv-ui-checks.yml'
+permissions:
+  contents: read
+jobs:
+  tv-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: enjogeleletv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: UI regression tests
+        run: flutter test test/tv_ui_contract_test.dart
+      - name: Static analysis
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings

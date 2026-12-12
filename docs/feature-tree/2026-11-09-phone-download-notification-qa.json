@@ -1,0 +1,28 @@
+{
+  "timestamp_eat": "2026-11-09T11:27:45.399+03:00",
+  "feature_id": "ENJ-OFFLINE-012",
+  "reason": "Apply the notification permission path to movies and Retry, register native notifications before task recovery, and retry the selected journal entry",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "c3ad9525db193b931af54cb6430f0f53008268c8",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/services/persistent_offline_downloads.dart",
+    "flutter code 2/lib/webservice/apiservices.dart",
+    "flutter code 2/android/app/src/main/kotlin/com/enjogerere/app/MainActivity.kt",
+    "flutter code 2/android/app/src/main/AndroidManifest.xml",
+    "flutter code 2/lib/pages/mydownloads.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-phone-download-notification-qa.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Android notification shade, background continuity and saved-file playback still require device verification."
+  ]
+}

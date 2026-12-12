@@ -1,0 +1,25 @@
+{
+  "timestamp_eat": "2026-11-18T18:22:46+03:00",
+  "feature_id": "ENJ-INFRA-PLAY-FORM-FACTOR-20261118",
+  "reason": "Reserve compact title space only after an image frame is available. The canonical fallback URL can exist when the image has no frame.",
+  "source_branch": "main",
+  "source_commit": "ee6ed058e50e921be476702caedad69d99f64e89",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    "enjogeleletv/lib/pages/tvhome.dart",
+    "enjogeleletv/lib/widget/tv_title_artwork.dart",
+    ".github/feature-lock.json",
+    "tools/ci/check_release_candidate.py",
+    "docs/feature-tree/2026-11-18-tv-compact-artwork-alignment.json"
+  ],
+  "verification": {
+    "reference": "Unmodified November 18 archived images",
+    "physical_device": "not_run",
+    "targeted_tests": "29 tests passed with existing reference images preserved, including focused posters at both resolutions."
+  },
+  "release_status": "proposed",
+  "known_gaps": [
+    "Actual device artwork transport and physical display require acceptance."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "timestamp_eat": "2026-11-09T10:06:50.255+03:00",
+  "feature_id": "ENJ-INFRA-005",
+  "reason": "Run one Roman profile APK build for owner review before merge",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "0c0bd91e0384847626cbee8c54fb0085f6323fdc",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    ".github/workflows/phone-signed-release-apk.yml",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-roman-ui-acceptance-build.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Physical Home, Search and download verification pending; Roman automatic badge metadata remains undeployed."
+  ]
+}

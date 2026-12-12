@@ -1,0 +1,25 @@
+{
+  "timestamp_eat": "2026-11-08T03:56:37+03:00",
+  "feature_id": "ENJ-INFRA-003",
+  "reason": "Pin all must-carry phone release source branches and separate TV, backend, and test references",
+  "source_branch": "infra/phone-release-candidate",
+  "source_commit": "2e8e2ca6f87cf00d413d427a2e913041203ee2d6",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    ".github/feature-lock.json",
+    "docs/quality/PLAYSTORE_PHONE_FINAL_GATE.md",
+    "docs/feature-tree/2026-11-08-release-branch-register.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Corrected Profile APK and physical testing are tracked separately from this documentation change.",
+    "TV artwork historical branch tip is unresolved."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "timestamp_eat": "2026-11-09T03:41:10.910+03:00",
+  "feature_id": "ENJ-OFFLINE-010",
+  "reason": "Show live downloads and publish valid episode records with correctly typed parent series; build Roman staging APK",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "e7c0b7dc5dd4e4e3d5d48caf4f2928d1ad451052",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/webservice/apiservices.dart",
+    "flutter code 2/lib/widget/episodebyseason.dart",
+    "flutter code 2/lib/pages/mydownloads.dart",
+    ".github/workflows/phone-signed-release-apk.yml",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-offline-library-repair.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "WorkManager stop reason unknown; device acceptance still required."
+  ]
+}

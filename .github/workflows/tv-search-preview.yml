@@ -1,0 +1,125 @@
+name: Search UI verification and preview
+on:
+  push:
+    branches: ['main']
+    paths: ['enjogeleletv/**', 'tools/tv/**', 'packages/enjogerere_playback/**', 'tools/security/**', '.github/workflows/tv-search-preview.yml']
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: 'TV comparison runtime'
+        type: choice
+        options: [debug, profile]
+        default: debug
+env:
+  PREVIEW_BUILD_MODE: ${{ inputs.build_mode || 'debug' }}
+permissions:
+  contents: read
+concurrency:
+  group: tv-search-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify-and-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Client credential boundary
+        run: python3 tools/security/check_client_credentials.py
+      - name: Free unused runner tools
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/share/powershell /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Enforce Java 17
+        run: |
+          java -version
+          test "$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^[[:space:]]*java.specification.version = //p')" = "17"
+          echo "org.gradle.java.home=$JAVA_HOME" >> enjogeleletv/android/gradle.properties
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+      - name: Restore preview-only debug signing identity
+        uses: actions/cache@v4
+        with:
+          path: ~/.enjogerere-tv-preview/debug.keystore
+          key: enjogerere-tv-preview-signing-v2
+      - name: Provision preview-only signing identity
+        run: |
+          mkdir -p "$HOME/.enjogerere-tv-preview"
+          TV_PREVIEW_KEYSTORE="$HOME/.enjogerere-tv-preview/debug.keystore"
+          if [ ! -f "$TV_PREVIEW_KEYSTORE" ]; then
+            keytool -genkeypair -keystore "$TV_PREVIEW_KEYSTORE" -alias androiddebugkey -storepass android -keypass android -dname "CN=Enjogerere TV Preview,O=Enjogerere,C=UG" -keyalg RSA -keysize 2048 -validity 10000 -noprompt
+          fi
+          test -s "$TV_PREVIEW_KEYSTORE"
+          echo "ENJOGERERE_PREVIEW_KEYSTORE=$TV_PREVIEW_KEYSTORE" >> "$GITHUB_ENV"
+      - name: Dependencies and source formatting
+        working-directory: enjogeleletv
+        run: |
+          flutter pub get
+          dart format lib test
+      - name: Verify integrated client and render full TV shell
+        timeout-minutes: 6
+        working-directory: enjogeleletv
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test --update-goldens --timeout=90s --reporter expanded
+      - name: Expose compact search render for review
+        working-directory: enjogeleletv
+        run: |
+          python3 - <<'PYCODE'
+          import base64
+          from pathlib import Path
+          p = Path('test/visual_evidence/search-landscape-placeholder-960x540.png')
+          if p.exists():
+              print('SEARCH_CAPTURE_PNG=' + base64.b64encode(p.read_bytes()).decode())
+          PYCODE
+      - name: Upload actual Flutter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enjogerere-TV-Flutter-evidence
+          path: enjogeleletv/test/visual_evidence/
+          if-no-files-found: warn
+      - name: Upload normalized reviewed source
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enjogerere-TV-reviewed-source
+          path: |
+            enjogeleletv/lib/
+            enjogeleletv/test/
+      - name: Prepare isolated cinematic preview
+        run: python3 tools/tv/prepare_cinematic_apk.py
+      - name: Prepare compiled profile comparison
+        if: inputs.build_mode == 'profile'
+        run: python3 tools/tv/prepare_profile_preview.py
+      - name: Assign monotonically increasing TV preview build number
+        run: python3 -c 'import os; open(os.environ["GITHUB_ENV"], "a").write("TV_BUILD_NUMBER=" + str(1008 + int(os.environ["GITHUB_RUN_NUMBER"])) + "\n")'
+      - name: Build actual TV preview APK
+        working-directory: enjogeleletv
+        run: flutter build apk --${{ env.PREVIEW_BUILD_MODE }} --target-platform android-arm,android-arm64 --dart-define=TV_OTA_ENABLED=true --dart-define=LUNA_TEST_BUILD=true --dart-define=APP_SOURCE_REVISION=${{ github.sha }} --dart-define=LUNA_API_BASE=https://roman.enjogerere.com/api/luna/v1/
+      - name: Record APK identity and checksum
+        run: |
+          mkdir -p tv-preview
+          mv enjogeleletv/build/app/outputs/flutter-apk/app-${{ env.PREVIEW_BUILD_MODE }}.apk tv-preview/Enjogerere-TV-Preview.apk
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
+          "$AAPT" dump badging tv-preview/Enjogerere-TV-Preview.apk > tv-preview/APK-BADGING.txt
+          python3 tools/tv/verify_cinematic_apk.py tv-preview/Enjogerere-TV-Preview.apk tv-preview/APK-BADGING.txt
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose --print-certs tv-preview/Enjogerere-TV-Preview.apk > tv-preview/SIGNATURE.txt
+          if [ "$PREVIEW_BUILD_MODE" = profile ]; then
+            python3 tools/tv/verify_profile_apk.py tv-preview/Enjogerere-TV-Preview.apk
+          fi
+          sha256sum tv-preview/Enjogerere-TV-Preview.apk > tv-preview/SHA256SUMS.txt
+          cp docs/quality/TV_CINEMATIC_DEVICE_CHECKLIST.md tv-preview/TV-TEST-CHECKLIST.md
+          printf '%s\n' "Source: $GITHUB_SHA" "Package: com.enjogerere.app.tvpreview" "Build mode: $PREVIEW_BUILD_MODE" "Java: 17 (enforced)" "Reference: 471d8f81ea5119f0d059819bd16cd1997491d0cb" "Physical TV verification: owner pending" > tv-preview/BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Enjogerere-TV-Preview
+          path: tv-preview/
+          retention-days: 30
+
+

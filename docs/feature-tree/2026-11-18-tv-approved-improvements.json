@@ -1,0 +1,44 @@
+{
+  "timestamp_eat": "2026-11-18T14:57:24+03:00",
+  "feature_id": "ENJ-INFRA-FINAL-RELEASE-20261118",
+  "reason": "Merge nine approved TV corrections and their dependencies, reconcile the TV assertions, and retain the verified native playback and frozen Phone gates.",
+  "source_branch": "infra/tv-approved-improvements-merge-20261118",
+  "source_commit": "affec59ddf57ad12faa257100d63ace3c9ad76da",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    ".github/feature-lock.json",
+    ".github/workflows/playback-checks.yml",
+    ".github/workflows/roman-physical-test-apks.yml",
+    "docs/feature-tree/2026-11-18-tv-approved-improvements.json",
+    "enjogeleletv/lib/pages/settings.dart",
+    "enjogeleletv/lib/pages/tv_account_access.dart",
+    "enjogeleletv/lib/pages/tvhome.dart",
+    "enjogeleletv/lib/pages/tvmoviedetails.dart",
+    "enjogeleletv/lib/pages/tvshowdetails.dart",
+    "enjogeleletv/lib/pages/tvwatchlist.dart",
+    "enjogeleletv/lib/players/player_video.dart",
+    "enjogeleletv/lib/provider/sectiondataprovider.dart",
+    "enjogeleletv/lib/widget/episodebyseason.dart",
+    "enjogeleletv/lib/widget/sidemenu.dart",
+    "enjogeleletv/lib/widget/tv_detail_scene.dart",
+    "enjogeleletv/lib/widget/tv_login_view.dart",
+    "enjogeleletv/test/tv_cinematic_capture_test.dart",
+    "enjogeleletv/test/tv_controls_design_test.dart",
+    "enjogeleletv/test/tv_inline_phone_test.dart",
+    "enjogeleletv/test/tv_login_composition_test.dart",
+    "enjogeleletv/test/tv_settings_design_test.dart",
+    "enjogeleletv/test/tv_ux_repair_test.dart",
+    "tools/ci/check_release_candidate.py"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Physical acceptance and Play signing remain separate."
+  ]
+}

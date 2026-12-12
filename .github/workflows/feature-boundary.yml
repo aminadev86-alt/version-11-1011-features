@@ -1,0 +1,32 @@
+name: Feature boundary / source lock
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  feature-boundary:
+    name: feature-boundary
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Fetch target history
+        run: git fetch --no-tags origin main
+      - name: Test enforcement self-checks
+        run: python3 tools/ci/enforce_feature_lock.py --self-test
+      - name: Enforce immutable source and feature path contract
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          BASE_BRANCH: ${{ github.base_ref }}
+        run: |
+          test -n "$HEAD_BRANCH" || { echo "Dispatch is for workflow inspection only; PR required"; exit 1; }
+          python3 tools/ci/enforce_feature_lock.py --branch "$HEAD_BRANCH" --base "$BASE_BRANCH"

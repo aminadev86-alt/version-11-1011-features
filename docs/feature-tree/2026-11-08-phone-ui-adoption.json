@@ -1,0 +1,33 @@
+{
+  "timestamp_eat": "2026-11-08T04:44:32+03:00",
+  "feature_id": "ENJ-INFRA-PHONE-UI-ADOPTION",
+  "reason": "Build an opt-in poster-first phone UI on the verified release candidate",
+  "source_branch": "infra/phone-release-candidate",
+  "source_commit": "01e7c858719a429d9253aa07108d190753e06c1d",
+  "target_branch": "infra/phone-ui-adoption",
+  "environment": "development",
+  "modified_files": [
+    ".github/feature-lock.json",
+    "flutter code 2/lib/utils/phone_layout.dart",
+    "flutter code 2/lib/main.dart",
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/pages/myspace.dart",
+    "flutter code 2/lib/pages/settings.dart",
+    "flutter code 2/lib/widget/content_section_widget.dart",
+    "flutter code 2/lib/utils/utils.dart",
+    "flutter code 2/test/phone_layout_test.dart",
+    ".github/workflows/phone-signed-release-apk.yml",
+    "docs/feature-tree/2026-11-08-phone-ui-adoption.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "UI #1 is the default. UI #2 uses a portrait credit with initials from the existing VJ mapping; verified profile data is pending.",
+    "Search redesign, full Settings grouping, versioned SDUI, admin controls, and physical performance testing are separate follow-up work."
+  ]
+}

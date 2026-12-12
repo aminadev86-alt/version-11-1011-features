@@ -1,0 +1,7 @@
+# Enjogerere sensitive-component ownership.
+# Effective only when GitHub rules require Code Owner approval.
+* @Tukei1
+/.github/ @Tukei1
+/AGENTS.md @Tukei1
+/tools/ci/ @Tukei1
+/enjogeleletv/ @Tukei1

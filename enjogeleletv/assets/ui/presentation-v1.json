@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "renderer_min": 1,
+  "renderer_max": 2,
+  "revision": 0,
+  "audience": "adult",
+  "rollout": 100,
+  "tokens": {
+    "title_size": 24,
+    "body_size": 14,
+    "meta_size": 12,
+    "caption_size": 13,
+    "page_margin": 32,
+    "toolbox_width": 220,
+    "rail_gap": 6,
+    "card_width": 180,
+    "focus_width": 2,
+    "hero_fraction": 0.58,
+    "background": "#080F18",
+    "foreground": "#F1F3F5",
+    "muted": "#ADB7C2",
+    "accent": "#B6E7FF",
+    "danger": "#FF5252",
+    "corner_radius": 12,
+    "section_gap": 6
+  },
+  "pages": {
+    "home": [
+      "hero",
+      "tabs",
+      "rails"
+    ],
+    "search": [
+      "categories",
+      "history",
+      "editorial",
+      "results"
+    ],
+    "details": [
+      "title",
+      "badges",
+      "metadata",
+      "synopsis",
+      "actions",
+      "sections"
+    ],
+    "cast": [
+      "person",
+      "filmography"
+    ],
+    "episodes": [
+      "seasons",
+      "hero",
+      "rail"
+    ],
+    "watchlist": [
+      "hero",
+      "rail"
+    ],
+    "store": [
+      "hero",
+      "rail"
+    ],
+    "account": [
+      "membership",
+      "management"
+    ],
+    "settings": [
+      "profile",
+      "playback",
+      "storage",
+      "support",
+      "signout"
+    ],
+    "player": [
+      "title",
+      "seekbar",
+      "actions"
+    ],
+    "catalogue": [
+      "hero",
+      "rail"
+    ],
+    "search_results": [
+      "hero",
+      "rail"
+    ]
+  },
+  "labels": {},
+  "hidden": [],
+  "artwork": {},
+  "artwork_loading": "card_first",
+  "styles": {}
+}

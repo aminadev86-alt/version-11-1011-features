@@ -1,0 +1,83 @@
+name: Playback checks
+on:
+  push:
+    branches: [main]
+    paths: ['packages/enjogerere_playback/**', 'enjogeleletv/**', 'flutter code 2/**', 'tools/security/**', '.github/workflows/playback-checks.yml']
+  workflow_dispatch:
+  pull_request:
+    paths: ['packages/enjogerere_playback/**', 'enjogeleletv/**', 'flutter code 2/**', '.github/workflows/playback-checks.yml']
+concurrency:
+  group: playback-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          # Match the toolchain used by the release candidate native probe.
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+      - name: Client credential boundary
+        run: python3 tools/security/check_client_credentials.py
+      - name: Shared engine dependencies
+        working-directory: packages/enjogerere_playback
+        run: flutter pub get
+      - name: State, config, scaling and lifecycle checks
+        working-directory: packages/enjogerere_playback
+        run: |
+          dart test/core_checks.dart
+          dart test/coalesced_seek_checks.dart
+      - name: Marker control widget regression
+        working-directory: packages/enjogerere_playback
+        run: flutter test
+      - name: Shared engine analysis
+        working-directory: packages/enjogerere_playback
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: TV dependencies
+        working-directory: enjogeleletv
+        run: flutter pub get
+      - name: TV regression suite
+        working-directory: enjogeleletv
+        run: flutter test --update-goldens
+      - name: TV analysis
+        working-directory: enjogeleletv
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Compile native Android plugin in isolated probe app
+        shell: bash
+        run: |
+          flutter create --platforms=android --project-name=playback_probe "$RUNNER_TEMP/playback_probe"
+          python3 - <<'PY'
+          import os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'playback_probe/pubspec.yaml'
+          p.write_text(p.read_text()+ '\ndependency_overrides:\n  video_player_android:\n    path: '+os.environ['GITHUB_WORKSPACE']+'/enjogeleletv/plugins/video_player_android\n')
+          PY
+          cd "$RUNNER_TEMP/playback_probe"
+          flutter pub add video_player
+          flutter build apk --debug
+          cd android
+          ./gradlew :video_player_android:testDebugUnitTest --tests io.flutter.plugins.videoplayer.HttpsDataSourceTest --tests io.flutter.plugins.videoplayer.ExoPlayerEventListenerTest
+  phone-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: flutter code 2
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        working-directory: flutter code 2
+

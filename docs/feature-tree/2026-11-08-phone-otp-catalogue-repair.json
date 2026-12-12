@@ -1,0 +1,25 @@
+{
+  "timestamp_eat": "2026-11-08T10:44:47.170Z",
+  "feature_id": "ENJ-INFRA-OTP-CATALOGUE-REPAIR",
+  "reason": "Owner authorized app repairs after failed OTP and empty staging catalogue",
+  "source_commit": "d24599c678ecd08bd9226ebc2c5a71d4d49b686b",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/provider/generalprovider.dart",
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/pages/loginemailotp.dart",
+    "flutter code 2/test/otp_failure_state_test.dart",
+    ".github/feature-lock.json"
+  ],
+  "verification": {
+    "tests": "not_run",
+    "static_analysis": "not_run",
+    "physical_device": "not_run"
+  },
+  "release_status": "proposed",
+  "known_gaps": [
+    "Server OTP delivery and populated catalogue require Contabo repair.",
+    "No Flutter SDK available locally. CI validation required; no APK build requested by this repair commit."
+  ]
+}

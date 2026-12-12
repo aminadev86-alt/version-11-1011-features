@@ -1,0 +1,59 @@
+{
+  "timestamp_eat": "2026-11-17T19:19:33+03:00",
+  "feature_id": "ENJ-INFRA-PHONE-P0-20261117",
+  "reason": "Owner physical-device P0 defects; explicit authorization to amend scope; owner demanded every surgical improvement in final APK; audit restores detail artwork and bounded completed-100% confirmation",
+  "source_branch": "infra/phone-tv-release-candidate-20261117",
+  "source_commit": "b5fdfa76cc6325c9d6d4f01257b13681b80bf2ff",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    ".github/feature-lock.json",
+    ".github/workflows/release-candidate-checks.yml",
+    "docs/feature-tree/2026-11-17-phone-p0.json",
+    "docs/release/PHONE-FINAL-COMPLETENESS-20261117.json",
+    "docs/release/PHONE-FINAL-COMPLETENESS-20261117.md",
+    "docs/release/PHONE-P0-20261117.md",
+    "flutter code 2/lib/model/banner_metadata.dart",
+    "flutter code 2/lib/model/offline_episode_identity.dart",
+    "flutter code 2/lib/model/sectionbannermodel.dart",
+    "flutter code 2/lib/pages/contentshowdetails.dart",
+    "flutter code 2/lib/pages/contentvideodetails.dart",
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/pages/mydownloads.dart",
+    "flutter code 2/lib/provider/episodeprovider.dart",
+    "flutter code 2/lib/provider/showdetailsprovider.dart",
+    "flutter code 2/lib/services/persistent_offline_downloads.dart",
+    "flutter code 2/lib/webservice/apiservices.dart",
+    "flutter code 2/lib/widget/episodebyseason.dart",
+    "flutter code 2/lib/widget/phone_title_artwork.dart",
+    "flutter code 2/test/phone_p0_banner_test.dart",
+    "flutter code 2/test/phone_p0_download_state_test.dart",
+    "flutter code 2/test/phone_p0_identity_test.dart",
+    "flutter code 2/test/phone_title_artwork_test.dart",
+    "tools/ci/check_phone_completeness.py",
+    "tools/ci/check_release_candidate.py"
+  ],
+  "verification": {
+    "static_analysis": "pass",
+    "tests": "pass",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "tested",
+  "known_gaps": [
+    "Final audited APK CI pending",
+    "Physical final-APK acceptance unverified",
+    "Production update signing unavailable in repository secrets",
+    "Recovered Phone buffering native cause unconfirmed"
+  ],
+  "completeness": {
+    "baseline_files_retained": 602,
+    "unchanged": 576,
+    "surgical": 26,
+    "added": 11,
+    "inventory_files": 613,
+    "must_carry_groups": 34,
+    "unexplained_exclusions": 0,
+    "phone_tests_passed": 77
+  }
+}

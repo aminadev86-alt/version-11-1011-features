@@ -1,0 +1,24 @@
+{
+  "timestamp_eat": "2026-11-09T11:55:44.460+03:00",
+  "feature_id": "ENJ-UI-023",
+  "reason": "Build the requested Romano staging profile APK with the latest download notification and badge fixes.",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "5711cf3b194a972a18a8f4f49159bc055aae6642",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    ".github/workflows/phone-signed-release-apk.yml",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-romano-download-badge-build.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Await GitHub artifact, APK provenance and physical phone testing."
+  ]
+}

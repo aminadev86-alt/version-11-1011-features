@@ -1,0 +1,128 @@
+name: Enjogerere cinematic TV APK
+on:
+  push:
+    branches: ['design/tv-cinematic-review-20261019']
+    paths: ['enjogeleletv/**', 'tools/tv/**', '.github/workflows/tv-cinematic-visual-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tv-cinematic-visual-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  producer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 8215ffe98f85b9d11e4d837f3a7d9c2a4dae1f67
+          path: backend-source
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, gd, sodium, mbstring, xml, curl, zip
+          coverage: none
+      - name: Locked backend dependencies
+        run: composer install --working-dir=backend-source/admin --no-interaction --prefer-dist --no-scripts
+      - name: Export actual controller responses
+        run: |
+          cp tools/luna/ProducerConsumerTest.php backend-source/admin/tests/Luna/
+          cd backend-source/admin
+          mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache
+          cp .env.example .env
+          vendor/bin/phpunit -c phpunit-luna.xml --filter ProducerConsumerTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luna-producer-fixtures
+          path: backend-source/admin/storage/framework/luna-dart-fixtures.json
+          retention-days: 7
+  verify-and-apk:
+    needs: producer
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free unused runner tools
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/share/powershell /opt/hostedtoolcache/CodeQL
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Enforce Java 17
+        run: |
+          java -version
+          test "$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^[[:space:]]*java.specification.version = //p')" = "17"
+          echo "org.gradle.java.home=$JAVA_HOME" >> enjogeleletv/android/gradle.properties
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: luna-producer-fixtures
+          path: fixtures
+      - name: Restore preview-only debug signing identity
+        uses: actions/cache@v4
+        with:
+          path: ~/.enjogerere-tv-preview/debug.keystore
+          key: enjogerere-tv-preview-signing-v2
+      - name: Provision preview-only signing identity
+        run: |
+          mkdir -p "$HOME/.enjogerere-tv-preview"
+          TV_PREVIEW_KEYSTORE="$HOME/.enjogerere-tv-preview/debug.keystore"
+          if [ ! -f "$TV_PREVIEW_KEYSTORE" ]; then
+            keytool -genkeypair -keystore "$TV_PREVIEW_KEYSTORE" -alias androiddebugkey -storepass android -keypass android -dname "CN=Enjogerere TV Preview,O=Enjogerere,C=UG" -keyalg RSA -keysize 2048 -validity 10000 -noprompt
+          fi
+          test -s "$TV_PREVIEW_KEYSTORE"
+          echo "ENJOGERERE_PREVIEW_KEYSTORE=$TV_PREVIEW_KEYSTORE" >> "$GITHUB_ENV"
+      - name: Dependencies and source formatting
+        working-directory: enjogeleletv
+        run: |
+          flutter pub get
+          dart format lib test
+      - name: Verify integrated client and render full TV shell
+        timeout-minutes: 6
+        working-directory: enjogeleletv
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test --update-goldens --timeout=90s --reporter expanded --dart-define=LUNA_FIXTURES=../fixtures/luna-dart-fixtures.json
+      - name: Upload actual Flutter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enjogerere-TV-Flutter-evidence
+          path: enjogeleletv/test/visual_evidence/
+          if-no-files-found: warn
+      - name: Upload normalized reviewed source
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enjogerere-TV-reviewed-source
+          path: |
+            enjogeleletv/lib/
+            enjogeleletv/test/
+      - name: Prepare isolated cinematic preview
+        run: python3 tools/tv/prepare_cinematic_apk.py
+      - name: Build actual TV preview APK
+        working-directory: enjogeleletv
+        run: flutter build apk --debug --target-platform android-arm,android-arm64 --dart-define=LUNA_TEST_BUILD=true --dart-define=LUNA_API_BASE=https://roman.enjogerere.com/api/luna/v1/
+      - name: Record APK identity and checksum
+        run: |
+          mkdir -p tv-preview
+          mv enjogeleletv/build/app/outputs/flutter-apk/app-debug.apk tv-preview/Enjogerere-TV-Preview.apk
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
+          "$AAPT" dump badging tv-preview/Enjogerere-TV-Preview.apk > tv-preview/APK-BADGING.txt
+          python3 tools/tv/verify_cinematic_apk.py tv-preview/Enjogerere-TV-Preview.apk tv-preview/APK-BADGING.txt
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose --print-certs tv-preview/Enjogerere-TV-Preview.apk > tv-preview/SIGNATURE.txt
+          sha256sum tv-preview/Enjogerere-TV-Preview.apk > tv-preview/SHA256SUMS.txt
+          cp docs/quality/TV_CINEMATIC_DEVICE_CHECKLIST.md tv-preview/TV-TEST-CHECKLIST.md
+          printf '%s\n' "Source: $GITHUB_SHA" "Package: com.enjogerere.app.tvpreview" "Java: 17 (enforced)" "Reference: 471d8f81ea5119f0d059819bd16cd1997491d0cb" "Physical TV verification: owner pending" > tv-preview/BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Enjogerere-TV-Preview
+          path: tv-preview/
+          retention-days: 30

@@ -1,0 +1,9 @@
+{
+  "family": "Inter",
+  "upstream": "google/fonts",
+  "revision": "47d54ca1ebb14fd864695f1d39dc734f39017c33",
+  "path": "ofl/inter/Inter[opsz,wght].ttf",
+  "git_blob": "047c92f6e2212473dc436020afed689527076d44",
+  "license": "OFL.txt",
+  "packaging": "Variable font copied under Google Fonts variant asset names for offline loading; files share the same upstream bytes."
+}

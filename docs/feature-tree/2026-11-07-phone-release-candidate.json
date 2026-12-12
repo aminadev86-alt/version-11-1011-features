@@ -1,0 +1,51 @@
+{
+  "timestamp_eat": "2026-11-07T23:19:14+03:00",
+  "feature_id": "ENJ-INFRA-003",
+  "reason": "Prepare a phone-only Play Store candidate with cached-home optimizations and verified Android artifact packaging",
+  "source_branch": "main",
+  "source_commit": "34c8d4294b4cb381c942b435e810ab13235f29df",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    ".github/feature-lock.json",
+    "flutter code 2/lib/provider/homeprovider.dart",
+    "flutter code 2/lib/provider/sectiondataprovider.dart",
+    "flutter code 2/android/app/build.gradle.kts",
+    ".github/workflows/phone-signed-release-apk.yml",
+    "docs/feature-tree/2026-11-07-phone-release-candidate.json",
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/test/widget_test.dart",
+    "flutter code 2/lib/pages/myepisodedownloads.dart",
+    "flutter code 2/lib/model/download_episode_filter.dart",
+    "flutter code 2/test/download_episode_filter_test.dart",
+    "flutter code 2/lib/webservice/dioclient.dart",
+    "flutter code 2/test/request_retry_test.dart",
+    "flutter code 2/lib/widget/catalogue_detail_preview.dart",
+    "flutter code 2/lib/utils/utils.dart",
+    "flutter code 2/lib/pages/contentvideodetails.dart",
+    "flutter code 2/lib/pages/contentshowdetails.dart",
+    "flutter code 2/test/catalogue_detail_preview_test.dart"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Ported cache/controller work from 55ed6c7f, 5bad0f1a, 0b3acbf9 and 0c2c73e1; physical measurements pending; feed startup now begins on cached section types",
+    "Release compatibility and adjacent detail prefetch remain open",
+    "Manual signed AAB requires a Play Console version code and the existing upload key",
+    "The prior full phone suite hit an obsolete Flutter counter template; replaced with a cache-first regression",
+    "Integrated exact episode-index source from 72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5 and retry guard from 89ecd1c7e76caa3ae82f672bb697407100cc042a; physical download and Flutterwave checks remain open.",
+    "A phone catalogue preview uses existing title and synopsis without a speculative content_detail request. Full adjacent-detail prefetch still requires a metadata-only backend contract; low-end measurements pending."
+  ],
+  "follow_up_evidence": {
+    "previous_candidate": "069b5f02b67f4a4c9132bcd04f1c14b6ec73bcf8",
+    "previous_phone_ci": "https://github.com/Tukei1/Improved_code/actions/runs/42413837990",
+    "episode_index_source": "72f4065ad1c7bf15d7a117aaa67604f39d6bdbd5",
+    "network_retry_source": "89ecd1c7e76caa3ae82f672bb697407100cc042a"
+  },
+  "follow_up_eat": "2026-11-08T02:25:06+03:00"
+}

@@ -1,0 +1,28 @@
+{
+  "timestamp_eat": "2026-11-18T18:02:53+03:00",
+  "feature_id": "ENJ-UI-TV-FINAL-ALIGNMENT-20261118",
+  "reason": "Reconcile the recovered TV Home correction with merged main and verify deliberate tabs, shelf focus, Back routing and cinematic header transitions.",
+  "source_branch": "main",
+  "source_commit": "ee6ed058e50e921be476702caedad69d99f64e89",
+  "recovered_commit": "a7288a5966bc686fbd734371def5806444670d37",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-18-tv-home-final-alignment.json",
+    "enjogeleletv/lib/pages/home.dart",
+    "enjogeleletv/lib/pages/tvhome.dart",
+    "enjogeleletv/test/tv_cinematic_capture_test.dart",
+    "enjogeleletv/test/tv_ux_repair_test.dart"
+  ],
+  "verification": {
+    "static_analysis": "pass under nonfatal info and warning policy",
+    "tests": "Home transition assertions passed; strict archive comparison failed",
+    "physical_device": "not_run"
+  },
+  "release_status": "proposed",
+  "known_gaps": [
+    "Strict archived visual comparison failed. A reference approved for the corrected Home layout is still required.",
+    "No physical TV acceptance or verified Play upload signature."
+  ]
+}

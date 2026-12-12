@@ -1,0 +1,122 @@
+{
+  "project_info": {
+    "project_number": "962327481828",
+    "project_id": "enjogerere-b3f61",
+    "storage_bucket": "enjogerere-b3f61.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:962327481828:android:09852b7ee2a7bd74b48bf1",
+        "android_client_info": {
+          "package_name": "com.enjogerere.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "962327481828-atcpktj7chkkfruti07pud5na4veiufs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.enjogerere.app",
+            "certificate_hash": "68b6ddb64f278cf00df22ee0a5992e02641081a7"
+          }
+        },
+        {
+          "client_id": "962327481828-k6jl5bedgoslec7urer7910l4p9s9qi9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.enjogerere.app",
+            "certificate_hash": "003160a26a4da503569af3eac688eeec7c1f05ab"
+          }
+        },
+        {
+          "client_id": "962327481828-qr09tb8aobdt201novfbpfguoq4b3ahg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.enjogerere.app",
+            "certificate_hash": "6c2d571432a3a8915413a449733aacedc210864f"
+          }
+        },
+        {
+          "client_id": "962327481828-8m3lc3cus7tpipvbdkf01ngcq80f4q0i.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBk_mwuInGeQjPCUCKwghrLAAueNK9J86M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "962327481828-8m3lc3cus7tpipvbdkf01ngcq80f4q0i.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "962327481828-vmj3t2a26fp7ai1qs02f7m82sblascfi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.enjogerere.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:962327481828:android:47151299202300c2b48bf1",
+        "android_client_info": {
+          "package_name": "com.enjogereretv.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "962327481828-0rde1be3ltj3ea5c1ibfqeeujlgauv7u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.enjogereretv.app",
+            "certificate_hash": "6c2d571432a3a8915413a449733aacedc210864f"
+          }
+        },
+        {
+          "client_id": "962327481828-gpj6brm3jgd6ksb32rkva13mcik2cjhp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.enjogereretv.app",
+            "certificate_hash": "0eeefe7de80efc1fb89f819d5530b4726339b512"
+          }
+        },
+        {
+          "client_id": "962327481828-8m3lc3cus7tpipvbdkf01ngcq80f4q0i.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBk_mwuInGeQjPCUCKwghrLAAueNK9J86M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "962327481828-8m3lc3cus7tpipvbdkf01ngcq80f4q0i.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "962327481828-vmj3t2a26fp7ai1qs02f7m82sblascfi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.enjogerere.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

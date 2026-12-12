@@ -1,0 +1,24 @@
+{
+  "timestamp_eat": "2026-11-09T09:35:12.830+03:00",
+  "feature_id": "ENJ-UI-016",
+  "reason": "Replace the large category pill with editorial text tabs and a cyan selection underline",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "5b17e8660f8edad5da437972818dc305d8928f58",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/pages/home.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-phone-home-category-tabs.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Confirm fit and category navigation on phone."
+  ]
+}

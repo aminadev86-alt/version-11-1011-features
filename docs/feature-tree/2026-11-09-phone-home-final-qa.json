@@ -1,0 +1,26 @@
+{
+  "timestamp_eat": "2026-11-09T11:14:07.379+03:00",
+  "feature_id": "ENJ-UI-021",
+  "reason": "Final phone Home QA: lazy shelves, category-correct refresh, guarded pagination, accessible hero actions and catalogue title artwork",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "708a442e9104128133f4d60c8325997e49b6640b",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/model/sectionbannermodel.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-phone-home-final-qa.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Physical iOS and Android render, contrast and frame timing verification remain pending.",
+    "Artistic title artwork needs a valid catalogue URL or working Roman fallback."
+  ]
+}

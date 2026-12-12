@@ -1,0 +1,33 @@
+{
+  "timestamp_eat": "2026-11-09T08:28:23.930+03:00",
+  "feature_id": "ENJ-UI-014",
+  "reason": "Use the phone feedback to refine Home, Search, Downloads navigation, Settings and episode rows; keep CI validation-only while feedback is open",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "3e25645389a9f65641e88608f4688004b5d4685c",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/pages/bottombar.dart",
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/pages/find.dart",
+    "flutter code 2/lib/widget/phone_poster_badge.dart",
+    "flutter code 2/lib/widget/content_section_widget.dart",
+    "enjogeleletv/lib/model/tv_tile_metadata.dart",
+    ".github/workflows/phone-signed-release-apk.yml",
+    "flutter code 2/lib/widget/episodebyseason.dart",
+    "flutter code 2/lib/pages/settings.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-phone-ui-feedback.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Roman must supply verified TMDB scores and title artwork; valid local ratings are a fallback.",
+    "Device UI validation pending; no APK requested."
+  ]
+}

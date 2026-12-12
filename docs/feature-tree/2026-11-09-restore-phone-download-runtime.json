@@ -1,0 +1,26 @@
+{
+  "timestamp_eat": "2026-11-09T08:46:30.269+03:00",
+  "feature_id": "ENJ-OFFLINE-011",
+  "reason": "Restore the original native notification ownership during transfer and reuse the historical verified Retry fallback; remove duplicate navigation wrapper",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "9261fd9ecb7d8196af65fb8e12b4930b3a87e58a",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/services/persistent_offline_downloads.dart",
+    "flutter code 2/lib/pages/bottombar.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-restore-phone-download-runtime.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Native transfer and notification baseline 2e8e2ca; checked enqueue and terminal restart sourced from dfe9e1695e755720ff9b7633cce2dbe75daba388.",
+    "Device confirmation of notification visibility and successful resumption still required."
+  ]
+}

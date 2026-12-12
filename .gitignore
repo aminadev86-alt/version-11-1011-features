@@ -1,0 +1,23 @@
+.DS_Store
+**/.DS_Store
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.gradle/
+**/.pub-cache/
+**/build/
+**/coverage/
+**/*.jks
+**/*.keystore
+**/key.properties
+**/*debug_logs.txt
+**/analyze_output.txt
+
+
+# Server credentials must never be Flutter client assets.
+**/firebase_service_account.json
+**/service-account*.json
+
+
+# Backend Studio patches are tracked in aminadev86-alt/romano PR17.
+/backend-studio/

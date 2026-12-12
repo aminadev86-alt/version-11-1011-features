@@ -1,0 +1,24 @@
+{
+  "timestamp_eat": "2026-11-09T09:29:10.666+03:00",
+  "feature_id": "ENJ-UI-015",
+  "reason": "Enlarge the phone Home carousel cards while retaining aspect-preserving image fit and a small next-card preview Remove the For You heading and empty spacing above the carousel.",
+  "source_branch": "infra/final-poster-controls-20261109",
+  "source_commit": "8c7b7f4002193db857714ccac55d0499ebcc63a5",
+  "target_branch": "main",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/pages/home.dart",
+    ".github/feature-lock.json",
+    "docs/feature-tree/2026-11-09-larger-phone-home-banner.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Physical banner proportions remain to be checked on the next phone build."
+  ]
+}

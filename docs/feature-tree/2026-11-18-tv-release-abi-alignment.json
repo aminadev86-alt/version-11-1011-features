@@ -1,0 +1,22 @@
+{
+  "timestamp_eat": "2026-11-18T18:47:52+03:00",
+  "feature_id": "ENJ-INFRA-PLAY-FORM-FACTOR-20261118",
+  "reason": "Release packaging must advertise only ABIs with both Flutter application AOT and engine libraries. A diagnostic ARM/ARM64 APK also carried a dependency-only x86 and x86_64 library.",
+  "source_branch": "main",
+  "source_commit": "ee6ed058e50e921be476702caedad69d99f64e89",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    "enjogeleletv/android/app/build.gradle",
+    ".github/feature-lock.json",
+    "tools/ci/check_release_candidate.py",
+    "docs/feature-tree/2026-11-18-tv-release-abi-alignment.json"
+  ],
+  "verification": {
+    "artifact_probe": "Previous artifact had x86 and x86_64 datastore libraries without app or engine binaries."
+  },
+  "release_status": "proposed",
+  "known_gaps": [
+    "Verify final signed artifact ABI inventory in Play Console."
+  ]
+}

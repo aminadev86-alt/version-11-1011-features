@@ -1,0 +1,170 @@
+{
+  "timestamp_eat": "2026-11-08T05:19:48+03:00",
+  "feature_id": "ENJ-INFRA-PHONE-UI-ADOPTION",
+  "reason": "Address owner feedback about unchanged Search, oversized Downloads, and TV-style poster tags",
+  "source_branch": "infra/phone-ui-adoption",
+  "source_commit": "a549b6f17001fe98cdfd94b95674fb5ce01d6023",
+  "target_branch": "infra/phone-ui-adoption",
+  "environment": "development",
+  "modified_files": [
+    ".github/feature-lock.json",
+    "flutter code 2/lib/model/phone_poster_decoration.dart",
+    "flutter code 2/lib/widget/phone_poster_badge.dart",
+    "flutter code 2/lib/model/searchmodel.dart",
+    "flutter code 2/lib/model/sectionlistmodel.dart",
+    "flutter code 2/lib/widget/content_section_widget.dart",
+    "flutter code 2/lib/pages/myspace.dart",
+    "flutter code 2/lib/provider/findprovider.dart",
+    "flutter code 2/lib/pages/find.dart",
+    ".github/workflows/phone-signed-release-apk.yml",
+    "flutter code 2/lib/utils/phone_layout.dart",
+    "flutter code 2/test/phone_poster_decoration_test.dart",
+    "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "release_status": "proposed",
+  "known_gaps": [
+    "Search reuses the profile-filtered existing endpoint. Multi-entity ranking and predictive API validation remain pending.",
+    "Editorial labels require phone_badges in the catalogue response. The admin editor and live editorial publishing remain pending."
+  ],
+  "follow_ups": [
+    {
+      "timestamp_eat": "2026-11-08T06:19:41+03:00",
+      "reason": "Owner feedback on download status, season continuity, Home recommendations and detail navigation",
+      "source_commit": "eb10110d8c27c7b3cd07644a2153aa8382c99311",
+      "target_branch": "draft/phone-feedback (local only)",
+      "modified_files": [
+        "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json",
+        "flutter code 2/lib/pages/contentshowdetails.dart",
+        "flutter code 2/lib/pages/contentvideodetails.dart",
+        "flutter code 2/lib/pages/home.dart",
+        "flutter code 2/lib/provider/sectiondataprovider.dart",
+        "flutter code 2/lib/provider/videodownloadprovider.dart",
+        "flutter code 2/lib/services/persistent_offline_downloads.dart",
+        "flutter code 2/lib/webservice/apiservices.dart",
+        "flutter code 2/lib/widget/content_section_widget.dart",
+        "flutter code 2/lib/widget/episodebyseason.dart",
+        "flutter code 2/lib/widget/phone_poster_badge.dart",
+        "flutter code 2/test/download_interruption_test.dart"
+      ],
+      "result": "Code draft. Dart source parsed and git whitespace check passed. Build and push held.",
+      "known_gaps": [
+        "Flutter tests and device verification pending, including season retry and FFmpeg failure handling.",
+        "Android notification lifecycle, shared poster fallback, canonical posters, admin controls, contextual search, and TV and backend WebP delivery pending."
+      ]
+    },
+    {
+      "timestamp_eat": "2026-11-08T06:33:46+03:00",
+      "reason": "Continue the owner feedback batch with shared posters, scoped search, legacy search compatibility and compact Prime details",
+      "source_commit": "eb10110d8c27c7b3cd07644a2153aa8382c99311",
+      "target_branch": "draft/phone-feedback (local only)",
+      "modified_files": [
+        "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json",
+        "flutter code 2/lib/model/phone_poster_decoration.dart",
+        "flutter code 2/lib/model/searchmodel.dart",
+        "flutter code 2/lib/pages/contentshowdetails.dart",
+        "flutter code 2/lib/pages/contentvideodetails.dart",
+        "flutter code 2/lib/pages/find.dart",
+        "flutter code 2/lib/provider/findprovider.dart",
+        "flutter code 2/lib/webservice/apiservices.dart",
+        "flutter code 2/lib/widget/catalogue_detail_preview.dart",
+        "flutter code 2/lib/widget/content_section_widget.dart",
+        "flutter code 2/lib/widget/phone_poster_badge.dart",
+        "flutter code 2/test/phone_poster_decoration_test.dart"
+      ],
+      "result": "Dart syntax and 11 standalone model checks passed. Admin 39b9fea and Romano fbb1e30 have matching draft changes for scoped search and new catalogue WebP ingest. No push, deployment or APK build.",
+      "known_gaps": [
+        "Approved phone path scope does not include the category/profile screen, shared image loader, or Android native activity.",
+        "Admin opt-in switch, older artwork backfill and physical TV WebP verification remain open.",
+        "PHP runtime lint, cross-version API tests, Flutter tests and physical device validation remain open."
+      ]
+    },
+    {
+      "timestamp_eat": "2026-11-08T06:40:14+03:00",
+      "reason": "Complete the approved phone scope for contextual search entry, poster fallback and native save notification",
+      "source_commit": "eb10110d8c27c7b3cd07644a2153aa8382c99311",
+      "target_branch": "draft/phone-feedback (local only)",
+      "modified_files": [
+        ".github/feature-lock.json",
+        "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json",
+        "flutter code 2/android/app/src/main/kotlin/com/enjogerere/app/MainActivity.kt",
+        "flutter code 2/lib/pages/contentbyid.dart",
+        "flutter code 2/lib/pages/find.dart",
+        "flutter code 2/lib/services/persistent_offline_downloads.dart",
+        "flutter code 2/lib/webservice/apiservices.dart",
+        "flutter code 2/lib/widget/mynetworkimg.dart"
+      ],
+      "result": "Dart syntax, diff, source wiring and Android SDK symbol checks passed. No push, deployment or APK build.",
+      "known_gaps": [
+        "Kotlin compile, Flutter regression tests, staging API checks and physical testing pending.",
+        "Per-user admin Home VJ preference, artwork backfill and physical TV WebP verification remain open."
+      ]
+    },
+    {
+      "timestamp_eat": "2026-11-08T06:49:17+03:00",
+      "reason": "Per-account Home VJ opt-in and preparation for a bounded WebP backfill",
+      "source_commit": "eb10110d8c27c7b3cd07644a2153aa8382c99311",
+      "target_branch": "draft/phone-feedback (local only)",
+      "modified_files": [
+        "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json",
+        "flutter code 2/lib/model/sectionlistmodel.dart",
+        "flutter code 2/lib/pages/home.dart",
+        "flutter code 2/lib/provider/sectiondataprovider.dart",
+        "flutter code 2/test/phone_poster_decoration_test.dart"
+      ],
+      "result": "5 standalone preference checks using a ScrollController stub passed. Admin draft e65d8dc and Romano draft 30afe6f include the additive preference migration and dry-run command. Romano legacy search returned HTTP 200 with app status 400 for an empty search. New scoped route returned HTTP 404. No deployment, backfill, push or APK build.",
+      "known_gaps": [
+        "PHP and GD runtime validation, migration on Romano staging, scoped search verification, WebP dry run on staged storage, and physical verification remain pending."
+      ]
+    },
+    {
+      "timestamp_eat": "2026-11-08T09:20:48+03:00",
+      "reason": "Freeze the phone feedback candidate for release review and remove the one-device FCM diagnostic from the release gate at owner direction",
+      "source_commit": "eb10110d8c27c7b3cd07644a2153aa8382c99311",
+      "target_branch": "infra/phone-ui-final-candidate-20261108",
+      "modified_files": [
+        "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json"
+      ],
+      "result": "Scoped source ready for GitHub handoff without opening a PR or dispatching a build. Contabo reported six isolated Romano backend tests with 191 assertions and a passing browser check on f7e2ae13e9d97ba2c989461a9d7f7996eb1ebe00.",
+      "known_gaps": [
+        "Phone compile and physical acceptance pending. No FCM diagnostic patch included.",
+        "Live staging and production remain unverified. Production requires porting the verified backend diff onto its own deployed baseline and validation before release."
+      ]
+    },
+    {
+      "timestamp_eat": "2026-11-08T10:13:34+03:00",
+      "reason": "Owner-approved single Romano staging phone acceptance build",
+      "source_commit": "c4efbf7e0da33b84640395b8ef4c0b803348d95f",
+      "target_branch": "infra/phone-romano-acceptance-20261108",
+      "modified_files": [
+        ".github/feature-lock.json",
+        "flutter code 2/lib/utils/constant.dart",
+        ".github/workflows/phone-signed-release-apk.yml",
+        "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json"
+      ],
+      "result": "Staging endpoint enabled only by the acceptance workflow. CI must verify the compiled endpoint and APK provenance.",
+      "known_gaps": [
+        "Physical acceptance pending. Production deployment and Firebase diagnostic are outside this build."
+      ]
+    },
+    {
+      "timestamp_eat": "2026-11-08T10:23:41+03:00",
+      "reason": "Restore percent_indicator imports for existing playback progress widgets after staging acceptance analysis failure",
+      "source_commit": "5d72e210ed5b2833a08ec7c5ddd5bee749a3b474",
+      "target_branch": "infra/phone-romano-acceptance-20261108",
+      "modified_files": [
+        "flutter code 2/lib/pages/contentvideodetails.dart",
+        "flutter code 2/lib/widget/episodebyseason.dart",
+        "docs/feature-tree/2026-11-08-phone-search-and-poster-tags.json"
+      ],
+      "result": "Run 42457963843 stopped in Flutter analysis with three undefined LinearPercentIndicator diagnostics. Restored the existing dependency imports. CI must pass analysis and tests before packaging.",
+      "known_gaps": [
+        "Corrected CI and physical staging acceptance pending at time of record."
+      ]
+    }
+  ]
+}

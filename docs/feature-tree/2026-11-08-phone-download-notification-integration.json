@@ -1,0 +1,36 @@
+{
+  "timestamp_eat": "2026-11-08T03:38:45+03:00",
+  "feature_id": "ENJ-INFRA-003",
+  "reason": "Restore the surgically detached phone download runtime, notifications, recovery, Retry UI and contextual season action",
+  "source_branch": "fix/offline-download-notifications",
+  "source_commit": "94e759479c20c3fba8c32b41c87689a8c3410ac4",
+  "candidate_base": "2184d39c8859fc70755f63ea391df8c5dfbaf6dc",
+  "target_branch": "infra/phone-release-candidate",
+  "environment": "development",
+  "modified_files": [
+    ".github/feature-lock.json",
+    "flutter code 2/android/app/src/main/AndroidManifest.xml",
+    "flutter code 2/lib/main.dart",
+    "flutter code 2/lib/pages/mydownloads.dart",
+    "flutter code 2/lib/provider/videodownloadprovider.dart",
+    "flutter code 2/lib/services/persistent_offline_downloads.dart",
+    "flutter code 2/lib/utils/utils.dart",
+    "flutter code 2/lib/webservice/apiservices.dart",
+    "flutter code 2/lib/widget/episodebyseason.dart",
+    "flutter code 2/pubspec.lock",
+    "flutter code 2/pubspec.yaml",
+    "flutter code 2/test/download_interruption_test.dart",
+    "flutter code 2/test/persistent_download_recovery_test.dart",
+    "docs/feature-tree/2026-11-08-phone-download-notification-integration.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "commit": null,
+  "release_status": "proposed",
+  "known_gaps": [
+    "Physical Android backgrounding, notification permissions and actions, restart recovery, and Retry still need verification."
+  ]
+}

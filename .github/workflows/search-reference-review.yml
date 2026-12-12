@@ -1,0 +1,39 @@
+name: Search reference review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/search-reference-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch owner supplied public reference
+        run: curl --fail --location --max-time 120 --max-filesize 125829120 --output /tmp/search-reference.mp4 https://f005.backblazeb2.com/file/enjogelele/telegram_51604.mp4
+      - name: Capture reference frames
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          mkdir -p reference-evidence
+          python3 - <<'PY'
+          import base64, json, subprocess
+          from pathlib import Path
+          metadata = json.loads(subprocess.check_output(['ffprobe', '-v', 'quiet', '-show_format', '-show_streams', '-of', 'json', '/tmp/search-reference.mp4']))
+          duration = float(metadata['format']['duration'])
+          print('REFERENCE_DURATION_SECONDS=' + str(duration))
+          Path('reference-evidence/metadata.json').write_text(json.dumps(metadata, indent=2))
+          for index, fraction in enumerate([0.05, 0.3, 0.6, 0.9]):
+              output = Path(f'reference-evidence/frame-{index}.jpg')
+              subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(duration * fraction), '-i', '/tmp/search-reference.mp4', '-frames:v', '1', '-vf', 'scale=800:-2', '-q:v', '4', str(output)], check=True)
+              print(f'REFERENCE_FRAME_{index}=' + base64.b64encode(output.read_bytes()).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: search-reference-frames
+          path: reference-evidence/
+          retention-days: 7

@@ -1,0 +1,25 @@
+{
+  "timestamp_eat": "2026-11-18T18:07:08+03:00",
+  "feature_id": "ENJ-INFRA-PLAY-FORM-FACTOR-20261118",
+  "reason": "Remove TV launcher eligibility from the separate Phone build and retain TV Home reconciliation for the single Play listing.",
+  "source_branch": "main",
+  "source_commit": "ee6ed058e50e921be476702caedad69d99f64e89",
+  "target_branch": "main",
+  "environment": "none",
+  "modified_files": [
+    "flutter code 2/android/app/src/main/AndroidManifest.xml",
+    "docs/feature-tree/2026-11-18-play-form-factor-targeting.json",
+    ".github/feature-lock.json",
+    "docs/release/PHONE-FINAL-COMPLETENESS-20261117.json",
+    "tools/ci/check_release_candidate.py"
+  ],
+  "verification": {
+    "static_analysis": "Source manifest contract checked",
+    "tests": "Play compatibility and merged artifact verification pending",
+    "physical_device": "not_run"
+  },
+  "release_status": "proposed",
+  "known_gaps": [
+    "Verify form-factor track eligibility and device catalog targeting in Play Console."
+  ]
+}

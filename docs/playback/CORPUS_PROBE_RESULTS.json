@@ -1,0 +1,118 @@
+[
+  {
+    "file": "anamorphic.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 640,
+        "height": 360,
+        "sample_aspect_ratio": "4:3"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      }
+    ]
+  },
+  {
+    "file": "h264-aac.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 640,
+        "height": 360,
+        "sample_aspect_ratio": "1:1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      }
+    ]
+  },
+  {
+    "file": "h264-eac3.mkv",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 640,
+        "height": 360,
+        "sample_aspect_ratio": "1:1"
+      },
+      {
+        "codec_name": "eac3",
+        "codec_type": "audio",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      }
+    ]
+  },
+  {
+    "file": "hevc10-ac3-wide.mkv",
+    "streams": [
+      {
+        "codec_name": "hevc",
+        "codec_type": "video",
+        "width": 640,
+        "height": 266,
+        "sample_aspect_ratio": "1:1"
+      },
+      {
+        "codec_name": "ac3",
+        "codec_type": "audio",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      }
+    ]
+  },
+  {
+    "file": "multi-audio-subtitles.mkv",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 640,
+        "height": 360,
+        "sample_aspect_ratio": "1:1"
+      },
+      {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      },
+      {
+        "codec_name": "subrip",
+        "codec_type": "subtitle",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      },
+      {
+        "codec_name": "ass",
+        "codec_type": "subtitle",
+        "width": null,
+        "height": null,
+        "sample_aspect_ratio": null
+      }
+    ]
+  }
+]

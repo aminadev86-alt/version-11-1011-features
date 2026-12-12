@@ -1,0 +1,11 @@
+# Image-only content presentation
+
+Owner decision, 30 October 2026: no generated content-title or episode-name text on TV. Keep descriptions, control/navigation labels and accessible content identity. Title art is an image. Missing/failed artwork never falls back to a Text title. Cards reserve no caption space. Episode digits use the saved local part number, then sort order, then index only where neither is available; paint digits inside the poster, including the player episode drawer and Shorts.
+
+All catalogue movie/series/channel/category/language identities resolve title-art images. Explicit secure title-logo metadata is preserved; otherwise use the same-origin PNG endpoint. Generated transparent typographic art covers older catalogue entries without uploaded logos. Uploading a custom logo replaces generated artwork for that item. Artwork remains in the bounded disk/decode cache. Version the image URL by catalogue updated_at when present.
+
+Upload asks independently for the portrait poster, landscape poster, title-artwork choice/upload, description, and local episode digits. Internal catalogue names remain searchable and are not erased. Official TMDB episode mapping and local VJ numbering remain separate. The title-artwork choice is per item: keep current, generate an image, or upload PNG/JPEG/WebP (2 MB, maximum 4096px before normalization). There is no control that re-enables a generated TV text title.
+
+Live backend deployed with explicit owner approval to admin.enjogerere.com and roman.enjogerere.com, 30 October 2026. Twelve scoped files per site; exact source hash checks, code backups and consistent MySQL snapshots verified; no schema or catalogue-row change. Backups: /root/tv-artwork-main-20261030T001134Z and /root/tv-artwork-roman-20261030T001140Z. Isolated upload round trip, keep/reset, transparent rendering, real framework validation and seven Blade compilations per site passed. Live rendering verified movie/series/category/language PNGs; both channel tables were empty. Public HTTPS movie PNGs verified on both sites. The server changes are packaged separately in this task's outputs; they do not alter playback or publication/quality approval.
+
+TV APK validation remains GitHub-only. Exact final source/package/mode/signing and physical-test status belong in the delivery evidence.

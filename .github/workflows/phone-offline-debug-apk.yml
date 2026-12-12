@@ -1,0 +1,62 @@
+name: Phone offline debug APK
+
+# Physical QA only: scoped push trigger for the next owner test build.
+on:
+  push:
+    branches: [infra/phone-release-corrections-20261111]
+    paths: ['.github/workflows/phone-offline-debug-apk.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: phone-offline-debug-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phone-offline-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: flutter code 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free space for Flutter and Android NDK
+        run: |
+          df -h /
+          # This is an ephemeral GitHub-hosted runner. These preinstalled
+          # toolchains are unused by the Flutter/Android job.
+          for tool_dir in /usr/share/dotnet /usr/local/share/powershell /opt/ghc; do
+            if [ -d "$tool_dir" ]; then
+              sudo rm -rf -- "$tool_dir"
+            fi
+          done
+          docker image prune --all --force || true
+          df -h /
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter dependencies
+        run: flutter pub get
+      - name: Download entitlement unit tests
+        run: flutter test test/download_entitlement_test.dart
+      - name: Download interruption regression tests
+        run: flutter test test/download_interruption_test.dart
+      - name: Compile debug APK for physical testing
+        run: flutter build apk --debug
+      - name: Archive APK and source revision
+        if: success()
+        run: |
+          echo "${GITHUB_SHA}" > build/app/outputs/flutter-apk/SOURCE_COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: phone-release-corrections-debug-apk
+          path: |
+            flutter code 2/build/app/outputs/flutter-apk/app-debug.apk
+            flutter code 2/build/app/outputs/flutter-apk/SOURCE_COMMIT.txt
+          retention-days: 7

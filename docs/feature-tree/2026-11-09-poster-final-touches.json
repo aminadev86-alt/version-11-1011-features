@@ -1,0 +1,53 @@
+{
+  "timestamp_eat": "2026-11-09T00:23:41.289+03:00",
+  "feature_id": "ENJ-INFRA-POSTER-FINAL-TOUCHES",
+  "source_commit": "e90b01cf88e739909816f516bc51127663fd6ad0",
+  "target_branch": "main",
+  "reason": "Owner authorized final banner, cast, title and badge controls; Featured deferred",
+  "environment": "staging",
+  "modified_files": [
+    "flutter code 2/lib/model/poster_presentation.dart",
+    "enjogeleletv/lib/model/poster_presentation.dart",
+    "flutter code 2/lib/provider/generalprovider.dart",
+    "enjogeleletv/lib/provider/generalprovider.dart",
+    "flutter code 2/lib/utils/utils.dart",
+    "enjogeleletv/lib/model/channelsectionmodel.dart",
+    "flutter code 2/lib/model/contentbyidmodel.dart",
+    "flutter code 2/lib/model/contentdetailmodel.dart",
+    "flutter code 2/lib/model/relatedcontentmodel.dart",
+    "flutter code 2/lib/model/rentmodel.dart",
+    "flutter code 2/lib/model/searchmodel.dart",
+    "flutter code 2/lib/model/sectionbannermodel.dart",
+    "flutter code 2/lib/model/sectiondetailmodel.dart",
+    "flutter code 2/lib/model/watchlistmodel.dart",
+    "flutter code 2/lib/model/sectionlistmodel.dart",
+    "flutter code 2/lib/pages/home.dart",
+    "flutter code 2/lib/utils/dimens.dart",
+    "flutter code 2/lib/widget/castcrew.dart",
+    "enjogeleletv/lib/widget/castcrew.dart",
+    "flutter code 2/lib/model/phone_poster_decoration.dart",
+    "enjogeleletv/lib/model/phone_poster_decoration.dart",
+    "flutter code 2/lib/widget/phone_poster_badge.dart",
+    "flutter code 2/lib/widget/content_section_widget.dart",
+    "enjogeleletv/lib/model/tv_tile_metadata.dart",
+    "enjogeleletv/lib/widget/tv_card_tag.dart",
+    "enjogeleletv/lib/widget/tv_content_badges.dart",
+    "flutter code 2/lib/pages/contentbyid.dart",
+    "flutter code 2/lib/pages/find.dart",
+    "enjogeleletv/lib/widget/tv_poster_title_artwork.dart",
+    "enjogeleletv/lib/utils/utils.dart",
+    "flutter code 2/test/poster_presentation_test.dart",
+    "enjogeleletv/test/poster_presentation_test.dart",
+    ".github/feature-lock.json"
+  ],
+  "verification": {
+    "static_analysis": "not_run",
+    "tests": "not_run",
+    "physical_device": "not_run"
+  },
+  "release_status": "proposed",
+  "known_gaps": [
+    "Live backend source is not available in GitHub; isolated backend additive candidate must be ported by Codex Contabo.",
+    "AAB held until admin/API alignment verified."
+  ]
+}

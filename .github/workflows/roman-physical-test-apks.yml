@@ -1,0 +1,146 @@
+name: Roman physical test AOT APKs
+on:
+  push:
+    branches:
+      - main
+      - fix/ui-tv-physical-20261118
+    paths:
+      - '.github/workflows/roman-physical-test-apks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: tv
+            dir: enjogeleletv
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+          cache: true
+      - name: Reclaim runner disk space (phone only)
+        if: matrix.app == 'phone'
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/local/lib/android/sdk/ndk/25.* /usr/local/lib/android/sdk/ndk/26.* /usr/local/lib/android/sdk/ndk/27.* || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/powershell /usr/local/lib/android/sdk/system-images || true
+          sudo rm -rf /opt/hostedtoolcache/CodeQL || true
+          df -h /
+      - name: Validate Roman production configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.app }}" = phone ]; then
+            grep -F "static String baseUrl = 'https://roman.enjogerere.com/api/';" "flutter code 2/lib/utils/constant.dart"
+          else
+            grep -F "'https://roman.enjogerere.com/api/'" "enjogeleletv/lib/utils/constant.dart"
+          fi
+      - name: Prepare Android project
+        working-directory: ${{ matrix.dir }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f pubspec.yaml
+          test -d android
+          if [ "${{ matrix.app }}" = tv ]; then
+            for name in settings.gradle build.gradle app/build.gradle; do
+              if [ -f "android/$name" ] && [ -f "android/$name.kts" ]; then
+                mv "android/$name.kts" "android/$name.kts.ci-disabled"
+              fi
+            done
+            mapfile -t installed < <(find "$ANDROID_HOME/ndk" -mindepth 2 -maxdepth 2 -name source.properties -printf '%h\n' 2>/dev/null | sort -V)
+            if [ "${#installed[@]}" -gt 0 ]; then
+              selected="${installed[${#installed[@]}-1]}"
+              version="$(sed -n 's/^Pkg.Revision *= *//p' "$selected/source.properties" | tr -d '\r')"
+              python3 - "$version" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path('android/app/build.gradle')
+          s=p.read_text()
+          marker='    compileSdkVersion 36'
+          if marker in s and 'ndkVersion' not in s:
+              p.write_text(s.replace(marker, marker + "\n    ndkVersion '" + sys.argv[1] + "'", 1))
+          PY
+            fi
+          fi
+      - name: Configure ephemeral physical-test signing
+        working-directory: ${{ matrix.dir }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -noprompt -keystore android/physical-test.jks -storetype JKS -storepass physicaltest123 -keypass physicaltest123 -alias physicaltest -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Enjogerere Physical Test, OU=QA, O=Enjogerere, C=UG"
+          cp android/physical-test.jks android/app/physical-test.jks
+          printf 'storePassword=physicaltest123\nkeyPassword=physicaltest123\nkeyAlias=physicaltest\nstoreFile=physical-test.jks\n' > android/key.properties
+          test -s android/app/physical-test.jks
+          echo 'Ephemeral signing: APKs cannot update existing production installations.'
+      - name: Constrain Gradle workers and memory (phone only)
+        if: matrix.app == 'phone'
+        working-directory: ${{ matrix.dir }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >> android/gradle.properties <<'EOF'
+          org.gradle.parallel=false
+          org.gradle.workers.max=2
+          org.gradle.daemon=false
+          org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8
+          kotlin.compiler.execution.strategy=in-process
+          EOF
+          df -h /
+          free -h
+      - name: Resolve dependencies
+        working-directory: ${{ matrix.dir }}
+        run: flutter pub get
+      - name: Verify recovered phone baseline
+        shell: bash
+        run: |
+          git merge-base --is-ancestor ff579378def9d541a1498b936f2f94ae951b90f2 HEAD
+          grep -F 'Payment methods timed out' "flutter code 2/lib/provider/paymentprovider.dart"
+      - name: Phone regression tests
+        working-directory: ${{ matrix.dir }}
+        run: flutter test
+      - name: Disk capacity before AOT build
+        if: matrix.app == 'phone'
+        run: df -h /
+      - name: Build AOT release APK
+        working-directory: ${{ matrix.dir }}
+        run: flutter build apk --release --target-platform android-arm64
+      - name: Verify and rename artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="${{ matrix.dir }}/build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$apk"
+          mkdir -p release-apks
+          cp "$apk" "release-apks/enjogerere-${{ matrix.app }}-roman-aot.apk"
+          sha256sum "release-apks/enjogerere-${{ matrix.app }}-roman-aot.apk"
+          git rev-parse HEAD > release-apks/SOURCE_COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enjogerere-${{ matrix.app }}-roman-aot
+          path: |
+            release-apks/*.apk
+            release-apks/SOURCE_COMMIT.txt
+          if-no-files-found: error
+          retention-days: 14
+
+# Rebuild after content detail artwork model repair a47b539.
+
+# Final physical correction batch: run regression gate before phone AOT build.
+
+# Final phone regression candidate: native progress, shared retry, restored movie preparation.
