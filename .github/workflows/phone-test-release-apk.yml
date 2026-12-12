@@ -41,7 +41,7 @@ jobs:
         run: flutter pub get
       - name: Patch google_mobile_ads for Gradle 9
         run: |
-          f=$(find "$HOME/.pub-cache" -path '*google_mobile_ads*' -name 'build.gradle' | head -1)
+          f=$(find "$HOME/.pub-cache" -path '*google_mobile_ads*' -name 'build.gradle' -not -path '*/example/*' | head -1)
           echo "FILE: $f"
           sed -n '50,65p' "$f"
           echo "--- patching ---"
