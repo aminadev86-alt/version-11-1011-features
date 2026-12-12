@@ -40,7 +40,7 @@ jobs:
       - name: Flutter dependencies
         run: flutter pub get
       - name: Build release APK
-        run: flutter build apk --release --android-skip-build-dependency-validation
+        run: flutter build apk --release
       - name: Archive APK and source revision
         if: success()
         run: |
