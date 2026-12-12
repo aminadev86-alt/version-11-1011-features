@@ -17,7 +17,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.enjogerere.app.test"
-    compileSdk = 37
+    compileSdk = 36
     ndkVersion = "28.2.13676358"
 
     compileOptions {
@@ -35,7 +35,7 @@ android {
     defaultConfig {
         applicationId = "com.enjogerere.app.test"
         minSdk = 25
-        targetSdk = 37
+        targetSdk = 36
         versionCode = providers.gradleProperty("playStoreVersionCode").orNull?.toInt() ?: 11
         versionName = "1.0.3"
         multiDexEnabled = true
@@ -57,7 +57,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
+                getDefaultProguardFile("proguard-android.txt"),
                 "proguard-rules.pro"
             )
         }
